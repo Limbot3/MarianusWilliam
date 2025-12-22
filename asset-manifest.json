@@ -1,0 +1,24 @@
+{
+  "files": {
+    "main.css": "/MarianusWilliam/static/css/main.e8077a7e.css",
+    "main.js": "/MarianusWilliam/static/js/main.d312df4f.js",
+    "static/js/453.b05d8aa5.chunk.js": "/MarianusWilliam/static/js/453.b05d8aa5.chunk.js",
+    "static/media/geothermal.png": "/MarianusWilliam/static/media/geothermal.898e088860b255fc8767.png",
+    "static/media/kainea.png": "/MarianusWilliam/static/media/kainea.9cf4c39e1dd81744b319.png",
+    "static/media/harmonia.png": "/MarianusWilliam/static/media/harmonia.1a80b808fb6593176849.png",
+    "static/media/apd.png": "/MarianusWilliam/static/media/apd.b7640e926819f5b5c1aa.png",
+    "static/media/Task.png": "/MarianusWilliam/static/media/Task.9c2e8deee218dda82dec.png",
+    "static/media/bg-light.png": "/MarianusWilliam/static/media/bg-light.bac0efb485244a522981.png",
+    "static/media/bg-dark.png": "/MarianusWilliam/static/media/bg-dark.f420c6b8458af72de935.png",
+    "static/media/naturent.png": "/MarianusWilliam/static/media/naturent.0b6248d350b9b48a8cb1.png",
+    "static/media/profil.jpeg": "/MarianusWilliam/static/media/profil.798298dec65ab89bea18.jpeg",
+    "index.html": "/MarianusWilliam/index.html",
+    "main.e8077a7e.css.map": "/MarianusWilliam/static/css/main.e8077a7e.css.map",
+    "main.d312df4f.js.map": "/MarianusWilliam/static/js/main.d312df4f.js.map",
+    "453.b05d8aa5.chunk.js.map": "/MarianusWilliam/static/js/453.b05d8aa5.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e8077a7e.css",
+    "static/js/main.d312df4f.js"
+  ]
+}
