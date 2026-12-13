@@ -220,7 +220,7 @@
     .tl-item .tl-card, .tl-item:nth-child(odd of .tl-item) .tl-card, .tl-item:nth-child(even of .tl-item) .tl-card { grid-column: 1; grid-row: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .tl-card, .tl-year { transition: none; } }
-  /* ---------- Case study view (KAINÈA & ENERGEOV) ---------- */
+  /* ---------- Case study view (4 Hosted Project Tabs) ---------- */
   body.view-case { overflow: auto; height: auto; }
   .case { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 150px; }
   .case-top { display: flex; align-items: center; gap: 16px; padding-inline: clamp(0px, 3vw, 40px); }
@@ -615,8 +615,48 @@
   .work-card .ph.cover-sel span { color: var(--olivine); font-size: 12px; font-weight: 700; }
   .work-card .ph.cover-sel span::before { display: none; }
 
-  .tldr-logo .case-logo.kainea-mark { width: clamp(170px, 20vw, 250px); transform: rotate(-3deg); }
-  .work-card .ph img.contain-shot { object-fit: cover; object-position: top center; }
+  /* Project tabs bar + reference editorial flow */
+  .proj-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px clamp(0px, 3vw, 40px) 0; }
+  .proj-tabs a { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); background: var(--tile); transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+  .proj-tabs a:hover { border-color: var(--olivine); color: var(--vandyke); transform: translateY(-1px); }
+  .proj-tabs a.active { background: var(--olivine); border-color: var(--olivine); color: var(--vandyke); }
+
+  .case-hero-center { text-align: center; display: grid; justify-items: center; }
+  .case-hero-center .case-client { justify-content: center; }
+  .case-hero-center h1 { margin-inline: auto; max-width: 880px; }
+  .case-sublead { margin: 18px auto 0; max-width: 62ch; font-size: clamp(16px, 1.4vw, 18.5px); line-height: 1.6; color: var(--muted); }
+  .case-hero-center .actions { margin-top: 24px; justify-content: center; }
+  .case-wide-img { width: 100%; margin-top: 32px; border-radius: 22px; overflow: hidden; background: var(--tile); box-shadow: 0 22px 44px -24px rgba(57, 48, 39, 0.28); }
+  .case-wide-img .ph { border: 0; border-radius: 22px; aspect-ratio: 16/9; }
+  .case-wide-img img { object-fit: cover; object-position: center top; }
+  .case-hero-center .hero-stats { width: 100%; margin-top: 16px; text-align: left; }
+
+  /* Reference bottom split: year/tags/problem-summary on left, philosophy + 2x2 grid on right */
+  .split-showcase { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: clamp(28px, 5vw, 64px); margin-top: 28px; align-items: start; }
+  .split-left { display: grid; gap: 18px; align-content: start; }
+  .split-year { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+  .split-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .split-tags span { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: var(--tile); border: 1px solid var(--line); color: var(--muted); }
+  .split-note { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+  .split-right { display: grid; gap: 24px; }
+  .split-philosophy { margin: 0; font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-weight: 700; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.38; letter-spacing: -0.02em; color: var(--ink); }
+  .split-philosophy em { font-style: normal; color: var(--olivine); }
+  .grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-2x2 .shot .ph { aspect-ratio: 4/3; border-radius: 16px; }
+
+  .access-box { margin-top: 32px; padding: clamp(26px, 4vw, 40px); border-radius: 22px; background: var(--vandyke); color: var(--paper); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .access-box .k { color: var(--columbia); display: block; margin-bottom: 8px; }
+  .access-box h3 { margin: 0; font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -0.02em; color: var(--paper); }
+  .access-box p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: rgba(242, 241, 236, 0.78); max-width: 54ch; }
+  .access-box .actions { margin: 0; }
+  .access-box .btn.text { color: var(--paper); border-color: rgba(242, 241, 236, 0.45); }
+  .access-box .btn.text:hover { color: var(--vandyke); background: var(--olivine); border-color: var(--olivine); }
+
+  @media (max-width: 760px) {
+    .split-showcase { grid-template-columns: minmax(0, 1fr); }
+    .grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-wide-img .ph { aspect-ratio: 16/10; }
+  }
 </style>
 
 <main class="hero">
@@ -628,7 +668,7 @@
     <div class="copy-wrap">
       <section class="copy">
         <h1><span class="sr">I turn complex data and ideas into web systems people understand, trust and use.</span><span aria-hidden="true">I turn complex data and ideas into web systems <span class="nb">people <span class="rot-wrap"><span class="ghost">understand</span><span class="live"><span id="rot">understand</span><span class="caret idle" id="caret"></span></span></span></span></span></h1>
-        <p class="lede">Full-Stack Developer &amp; Information Systems student at Atma Jaya Catholic University in Jakarta. Building full-stack platforms, 3D WebGIS decision systems, desktop audio DSP &amp; AI vision.</p>
+        <p class="lede">Full-Stack Developer &amp; Information Systems student at Atma Jaya Catholic University in Jakarta. Building live production platforms across e-commerce, 3D WebGIS, audio DSP &amp; AI research.</p>
         <div class="actions">
           <a class="btn pill" href="#work">View work</a>
           <a class="btn text" href="#about">About me</a>
@@ -665,31 +705,27 @@
 <section class="work-wip" id="work-view" hidden aria-labelledby="work-title">
   <header class="about-top" id="work-top"></header>
   <div class="wip">
-    <p class="eyebrow">Work &amp; Case Studies</p>
-    <h2 id="work-title">Selected <em>work</em> :)</h2>
+    <p class="eyebrow">Work &amp; Live Platforms</p>
+    <h2 id="work-title">Live <em>work</em> :)</h2>
     <div class="work-list">
       <a class="work-card" href="#kainea">
         <div class="ph has-img" style="--ar:1/1"><img src="images/work-kainea.jpg" alt="KAINÈA contemporary Nusantara heritage e-commerce platform" loading="lazy" decoding="async"></div>
-        <div><span class="k">Full-Stack · Node.js · Express · 3NF MySQL</span><h3>KAINÈA: Contemporary Nusantara heritage e-commerce platform</h3><span class="go">Read case study</span></div>
+        <div><span class="k">Full-Stack · Node.js · Express · 3NF MySQL</span><h3>KAINÈA: Contemporary Nusantara heritage e-commerce platform</h3><span class="go">Open project tab</span></div>
       </a>
       <a class="work-card" href="#energeov">
         <div class="ph has-img" style="--ar:1/1"><img src="images/work-energeov.jpg" alt="ENERGEOV 3D WebGIS geothermal exploration decision support platform" loading="lazy" decoding="async"></div>
-        <div><span class="k">3D WebGIS · Hybrid AHP-SAW · Spatial Veto</span><h3>ENERGEOV: Geothermal exploration &amp; spatial decision support platform</h3><span class="go">Read case study</span></div>
+        <div><span class="k">3D WebGIS · Hybrid AHP-SAW · Spatial Veto</span><h3>ENERGEOV: Geothermal exploration &amp; spatial decision support platform</h3><span class="go">Open project tab</span></div>
       </a>
-      <a class="work-card" href="https://limbt.store" target="_blank" rel="noopener">
+      <a class="work-card" href="#limbt">
         <div class="ph has-img" style="--ar:1/1"><img src="images/work-limbt.jpg" alt="LIMBT Audio 7-plugin native 64-bit VST3/AU/CLAP DAW suite and studio platform" loading="lazy" decoding="async"></div>
-        <div><span class="k">C++17 · VST3/AU/CLAP · Express · Prisma · Ed25519</span><h3>LIMBT Audio: 7-plugin native 64-bit DAW suite &amp; commercial audio ecosystem</h3><span class="go">Visit limbt.store</span></div>
+        <div><span class="k">C++17 · VST3/AU/CLAP · Express · Prisma · Ed25519</span><h3>LIMBT Audio: 7-plugin native 64-bit DAW suite &amp; commercial audio ecosystem</h3><span class="go">Open project tab</span></div>
       </a>
-      <a class="work-card" href="https://github.com/Limbot3/Naturent" target="_blank" rel="noopener">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-naturent.jpg" alt="Naturent Java desktop outdoor adventure equipment rental and CRUD inventory system" loading="lazy" decoding="async"></div>
-        <div><span class="k">Desktop Engineering · Java · MySQL</span><h3>Naturent: Outdoor equipment rental &amp; CRUD inventory management system</h3><span class="go">View on GitHub</span></div>
-      </a>
-      <a class="work-card" href="https://github.com/Limbot3/Deteksi_APDK3" target="_blank" rel="noopener">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-apd.jpg" alt="Deteksi_APDK3 YOLO real-time industrial PPE safety detection bounding boxes" loading="lazy" decoding="async"></div>
-        <div><span class="k">Computer Vision · Python · YOLO · Roboflow</span><h3>Deteksi_APDK3: Drone-trained YOLO industrial PPE safety compliance detector</h3><span class="go">View on GitHub</span></div>
+      <a class="work-card" href="#scriptalab">
+        <div class="ph has-img" style="--ar:1/1"><img src="images/work-scriptalab.jpg" alt="ScriptaLAB AI research, synthesis, docs, and thesis workspace" loading="lazy" decoding="async"></div>
+        <div><span class="k">AI Research Studio · PHP 8.3 · MySQL · Gemini AI</span><h3>ScriptaLAB: Academic literature synthesis, smart docs &amp; thesis workspace</h3><span class="go">Open project tab</span></div>
       </a>
     </div>
-    <p class="wip-label"><i></i>5 featured projects · GitHub @Limbot3</p>
+    <p class="wip-label"><i></i>4 live hosted platforms · Click any card for full breakdown</p>
     <div class="actions">
       <a class="btn pill" href="#about">About me</a>
       <a class="btn text" href="https://github.com/Limbot3" target="_blank" rel="noopener">GitHub @Limbot3 ↗</a>
@@ -704,8 +740,8 @@
       <p class="eyebrow">About</p>
       <h2 id="about-title">I’m Marianus William Bala Wawin, a Full-Stack Developer based in <em>Jakarta</em>.</h2>
       <div class="about-body">
-        <p>I’m an Information Systems student at Universitas Katolik Indonesia Atma Jaya (2023–present) with an academic foundation in Philosophy at STF Driyarkara. Combining structured systems analysis with clean, human-centered engineering, I build full-stack web platforms, 3D WebGIS decision support systems, native audio DSP suites, and computer vision pipelines.</p>
-        <p>Today I work as a Web Developer Intern at Atma Jaya Catholic University in Jakarta. Across KAINÈA, ENERGEOV, LIMBT Audio, Naturent, and Deteksi_APDK3, my stack spans JavaScript/Node.js, Express, C++17, Python (YOLO), Java, Prisma/MySQL/PostgreSQL, and 3D WebGIS — backed by 13+ global certifications from DeepLearning.AI, University of Minnesota, UC Davis, Columbia, Rutgers, Google, Huawei, and Red Hat.</p>
+        <p>I’m an Information Systems student at Universitas Katolik Indonesia Atma Jaya (2023–present) with an academic foundation in Philosophy at STF Driyarkara. Combining structured systems analysis with clean, human-centered engineering, I build full-stack web platforms, 3D WebGIS decision support systems, native audio DSP suites, and AI-assisted research workspaces.</p>
+        <p>Today I work as a Web Developer Intern at Atma Jaya Catholic University in Jakarta. Across my four live platforms — KAINÈA, ENERGEOV, LIMBT Audio, and ScriptaLAB — my stack spans JavaScript/Node.js, Express, PHP 8.3, C++17, PostgreSQL/Prisma, MySQL, and 3D WebGIS, backed by 13+ global certifications from DeepLearning.AI, University of Minnesota, UC Davis, Columbia, Rutgers, Google, Huawei, and Red Hat.</p>
         <p class="vow"><span>Impossible is just an opinion — got a project waiting to be realized? Let’s collaborate.</span></p>
       </div>
       <div class="actions">
@@ -743,98 +779,95 @@
         <article class="tl-card"><h3>Information Systems Student &amp; UI/UX / Data Certs</h3><div class="tl-meta">Universitas Katolik Indonesia Atma Jaya · Aug 2023 – Present</div>
           <p>Started Information Systems at Atma Jaya focusing on full-stack web engineering and systems analysis, earning certifications in Data Science (Dibimbing) and Figma Design Tools (MySkill).</p></article></li>
       <li class="tl-item"><span class="tl-year">2025</span>
-        <article class="tl-card"><h3>AI Vision, Java Systems &amp; Global Credentials</h3><div class="tl-meta">Deteksi_APDK3 · Naturent · DeepLearning.AI, UC Davis, Columbia, Huawei, Google</div>
-          <p>Built drone-trained YOLO industrial PPE safety detection (Deteksi_APDK3) and the Java/MySQL Naturent rental system, while completing specializations in Deep Learning, AI Ethics, HCIA-AI V3.5, and Supply Chain Logistics.</p><a class="tl-metric" href="#energeov">Explore systems →</a></article></li>
+        <article class="tl-card"><h3>Global AI, Cloud &amp; Systems Specializations</h3><div class="tl-meta">DeepLearning.AI, UC Davis, Columbia, Rutgers, Huawei, Google, Red Hat</div>
+          <p>Completed specializations in Deep Learning (CNNs &amp; Applied ML), Big Data &amp; AI Ethics, HCIA-AI V3.5, Supply Chain Logistics, Construction Project Management, and Linux OS Administration.</p><a class="tl-metric" href="#scriptalab">Explore ScriptaLAB →</a></article></li>
       <li class="tl-item"><span class="tl-year">2026</span>
-        <article class="tl-card"><h3>Web Developer Internship &amp; Production Launches</h3><div class="tl-meta">UKI Atma Jaya · KAINÈA · ENERGEOV · LIMBT Audio</div>
-          <p>Working as a hybrid Web Developer Intern in South Jakarta while shipping KAINÈA (layered Nusantara heritage e-commerce), ENERGEOV (3D WebGIS hybrid AHP-SAW geothermal platform), and LIMBT Audio (7-plugin VST3/AU/CLAP DSP suite &amp; Midtrans/SSE store), plus IS/IT Governance from Univ. of Minnesota.</p><a class="tl-metric" href="#kainea">Read case study →</a></article></li>
+        <article class="tl-card"><h3>Web Developer Internship &amp; 4 Live Platforms</h3><div class="tl-meta">UKI Atma Jaya · KAINÈA · ENERGEOV · LIMBT Audio · ScriptaLAB</div>
+          <p>Working as a hybrid Web Developer Intern in South Jakarta while shipping four live production systems across e-commerce, 3D WebGIS geothermal intelligence, commercial audio DSP, and AI academic research, plus IS/IT Governance from Univ. of Minnesota.</p><a class="tl-metric" href="#kainea">Explore live platforms →</a></article></li>
     </ol>
   </section>
 </section>
 
+<!-- ==================== TAB 01: KAINÈA ==================== -->
 <section class="case" id="case-view" hidden aria-labelledby="case-title">
   <header class="case-top" id="case-top">
     <a class="case-back" href="#work"><span aria-hidden="true">←</span> Back to work</a>
   </header>
+  <nav class="proj-tabs" aria-label="Switch hosted project"><a href="#kainea" class="active">01 · KAINÈA</a><a href="#energeov" class="">02 · ENERGEOV</a><a href="#limbt" class="">03 · LIMBT Audio</a><a href="#scriptalab" class="">04 · ScriptaLAB</a></nav>
 
-  <div class="case-hero" id="cs-tldr">
-    <p class="case-client"><i>KN</i>KAINÈA · Lead Full-Stack Developer</p>
-    <h1 id="case-title">I built a layered e-commerce platform digitising <em>Nusantara heritage textiles</em>.</h1>
-    <ul class="case-tags" role="list">
-      <li class="status">Live on Vercel &amp; GitHub</li><li>Layered Architecture</li><li>Node.js &amp; Express</li><li>3NF MySQL</li><li>Snap Payment Simulator</li>
-    </ul>
-    <div class="case-tldr">
-      <div>
-        <p class="eyebrow">TL;DR</p>
-        <p class="case-lead">KAINÈA (<a href="https://kainea.vercel.app/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">kainea.vercel.app ↗</a> · <a href="https://github.com/Limbot3/e-commerce-kainea" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">GitHub ↗</a>) is a contemporary Nusantara heritage fashion e-commerce platform celebrating <b>tenun ikat, songket, and pahikung from East Nusa Tenggara</b>. Built with a clean <b>Layered Architecture, 3NF relational database, interactive Snap Payment Simulator (QRIS/VA/3DS), and STAY15 exit-intent conversion flow</b>.</p>
-      </div>
-      <div class="tldr-logo"><img class="case-logo kainea-mark" src="images/kainea-logo.png" alt="KAINÈA brand wordmark" width="240" height="160"></div>
+  <div class="case-hero case-hero-center" id="cs-tldr">
+    <p class="case-client"><i>KN</i>KAINÈA · Contemporary Nusantara Heritage E-Commerce</p>
+    <h1 id="case-title">Digitalising Indonesia’s living <em>ATBM woven heritage</em>.</h1>
+    <p class="case-sublead">Platform e-commerce full-stack yang menghubungkan perajin tenun ikat, songket, dan pahikung Nusa Tenggara Timur dengan pasar fesyen modern melalui pengalaman belanja end-to-end berarsitektur berlapis.</p>
+    <div class="actions">
+      <a class="btn pill" href="https://kainea.vercel.app/" target="_blank" rel="noopener">Akses KAINÈA Live ↗</a>
+      <a class="btn text" href="https://github.com/Limbot3/e-commerce-kainea" target="_blank" rel="noopener">GitHub Repo ↗</a>
     </div>
-    <dl class="case-meta">
-      <div><dt>Role</dt><dd>Full-Stack Developer</dd></div>
-      <div><dt>Collections</dt><dd>Women (Makers), Men (Keepers), Accessories</dd></div>
-      <div><dt>Architecture</dt><dd>Modular Vanilla JS, Node.js, Express, 3NF MySQL</dd></div>
-      <div><dt>Payments &amp; Ops</dt><dd>QRIS, VA, 3DS OTP, SHA-512 Webhook, RBAC</dd></div>
-    </dl>
-    <div class="case-shots">
-      <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/kainea-m1.jpg" alt="Helong Blouse traditional textile editorial look on KAINÈA" loading="lazy" decoding="async"></div><figcaption>Women · Helong motif</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/kainea-m2.jpg" alt="Kenari Pantar woven green textile dress on KAINÈA" loading="lazy" decoding="async"></div><figcaption>Kenari Pantar collection</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/kainea-ntt1.jpg" alt="East Nusa Tenggara woven tenun heritage craft featured on KAINÈA" loading="lazy" decoding="async"></div><figcaption>NTT ATBM woven craft</figcaption></figure>
+    <div class="case-wide-img">
+      <div class="ph has-img"><img src="images/mw-kainea.png" alt="KAINÈA live storefront interface showcasing Nusantara heritage apparel" loading="lazy" decoding="async"></div>
     </div>
     <div class="case-stats hero-stats">
-      <div class="stat"><b>3</b><span>collection pillars: Women, Men &amp; Accessories</span></div>
-      <div class="stat"><b>3NF</b><span>normalized relational schema across auth, catalog &amp; orders</span></div>
-      <div class="stat"><b>4</b><span>payment channels in Snap Simulator (QRIS, VA, 3DS, E-Wallet)</span></div>
-      <div class="stat"><b>7</b><span>end-to-end user &amp; admin backoffice SPA routes</span></div>
+      <div class="stat"><b>3</b><span>Pilar koleksi: Women (Makers), Men (Keepers) &amp; Accessories</span></div>
+      <div class="stat"><b>3NF</b><span>Skema relasional MySQL ternormalisasi dengan stok real-time</span></div>
+      <div class="stat"><b>4</b><span>Kanal Snap Payment Simulator: QRIS, VA, 3DS OTP &amp; E-Wallet</span></div>
+      <div class="stat"><b>7</b><span>Alur SPA end-to-end mulai katalog hingga Backoffice Admin</span></div>
     </div>
   </div>
 
-  <nav class="case-toc" id="case-toc" aria-label="Case study sections">
-    <button type="button" data-to="cs-tldr">TL;DR</button>
-    <button type="button" data-to="cs-problem">Problem</button>
-    <button type="button" data-to="cs-customer">User Journey</button>
-    <button type="button" data-to="cs-positioning">Brand &amp; Lookbook</button>
-    <button type="button" data-to="cs-pricing">Architecture</button>
-    <button type="button" data-to="cs-gtm">Checkout &amp; Ops</button>
-    <button type="button" data-to="cs-eras">Key Pillars</button>
-    <button type="button" data-to="cs-results">Certs &amp; Stack</button>
-    <button type="button" data-to="cs-reflection">Reflection</button>
+  <nav class="case-toc" id="case-toc" aria-label="KAINÈA sections">
+    <button type="button" data-to="cs-tldr">Overview</button>
+    <button type="button" data-to="cs-philosophy">Filosofi &amp; Masalah</button>
+    <button type="button" data-to="cs-tech">Tech Stack</button>
+    <button type="button" data-to="cs-design">Desain &amp; Palet</button>
+    <button type="button" data-to="cs-func">Fungsional</button>
+    <button type="button" data-to="cs-access">Akses Lengkap</button>
   </nav>
 
-  <section class="cs" id="cs-problem" aria-labelledby="cs-problem-h">
-    <p class="eyebrow">The challenge</p>
-    <h2 id="cs-problem-h">Artisanal Nusantara textiles rarely get an industry-grade e-commerce journey.</h2>
-    <div class="cs-body"><p>Handwoven ATBM fabrics from East Indonesia — tenun ikat, songket, and pahikung — are often sold manually through chat without real-time variant stock, checkout verification, or structured storytelling.</p></div>
+  <section class="cs" id="cs-philosophy" aria-labelledby="cs-phi-h">
+    <p class="eyebrow">Filosofi &amp; Masalah yang Diatasi</p>
+    <div class="split-showcase">
+      <div class="split-left">
+        <div class="split-year">2026</div>
+        <div class="split-tags">
+          <span>E-Commerce</span><span>Wastra Nusantara</span><span>Layered Architecture</span><span>RBAC</span>
+        </div>
+        <p class="split-note"><strong>Masalah yang diatasi:</strong> Wastra tenun ATBM daerah sering dipasarkan secara manual lewat chat tanpa manajemen ukuran/stok real-time, tanpa cerita asal motif, serta rentan *cart abandonment* saat checkout.</p>
+        <div class="actions">
+          <a class="btn pill" href="https://kainea.vercel.app/" target="_blank" rel="noopener">Buka KAINÈA ↗</a>
+        </div>
+      </div>
+      <div class="split-right">
+        <h2 id="cs-phi-h" class="split-philosophy">Menghormati karya perajin ATBM, kami merancang <em>jembatan digital yang layak</em> bagi wastra tradisional Indonesia.</h2>
+        <div class="grid-2x2">
+          <figure class="shot"><div class="ph has-img"><img src="images/kainea-m1.jpg" alt="Women Makers Helong motif" loading="lazy" decoding="async" style="object-position:50% 20%"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/kainea-m2.jpg" alt="Kenari Pantar woven dress" loading="lazy" decoding="async" style="object-position:50% 20%"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/kainea-ntt1.jpg" alt="ATBM NTT heritage weaving" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/kainea-m3.jpg" alt="Lamaholot traditional attire" loading="lazy" decoding="async" style="object-position:50% 20%"></div></figure>
+        </div>
+      </div>
+    </div>
     <div class="cards">
-      <article class="card"><span class="n">1</span><h3>Fragmented discovery</h3><p>Buyers need category filtering, motif origin details, care instructions, and real-time size availability.</p></article>
-      <article class="card"><span class="n">2</span><h3>Checkout &amp; stock integrity</h3><p>Orders require voucher validation, shipping options, idempotent payment webhooks, and automatic stock restocking on cancellation.</p></article>
-      <article class="card"><span class="n">3</span><h3>Cart abandonment</h3><p>High-craft apparel shoppers often hesitate before checkout without timely retention incentives.</p></article>
+      <article class="card"><span class="n">1</span><h3>Katalog tanpa konteks budaya</h3><p>Menggabungkan filter kategori &amp; motif dengan informasi daerah asal wastra, teknik tenun, serta panduan perawatan kain.</p></article>
+      <article class="card"><span class="n">2</span><h3>Sinkronisasi stok &amp; pembayaran</h3><p>Menyediakan validasi kupon, *idempotency key*, simulasi QRIS/VA/3DS, dan *auto-restock* jika pesanan dibatalkan.</p></article>
+      <article class="card"><span class="n">3</span><h3>Konversi keranjang belanja</h3><p>Menghadirkan *Retention Exit-Intent Engine* (`STAY15`) berpenghitung waktu mundur saat pengguna hendak keluar sebelum checkout.</p></article>
     </div>
   </section>
 
-  <section class="cs" id="cs-customer" aria-labelledby="cs-customer-h">
-    <p class="eyebrow">User &amp; admin journey</p>
-    <h2 id="cs-customer-h">Clean URL SPA flows for guests, verified shoppers, and store admins.</h2>
+  <section class="cs" id="cs-tech" aria-labelledby="cs-tech-h">
+    <p class="eyebrow">Teknologi &amp; Arsitektur</p>
+    <h2 id="cs-tech-h">Arsitektur berlapis (*Layered Architecture*) dengan skema MySQL 3NF &amp; Vercel API.</h2>
+    <div class="cs-body"><p>Setiap fitur dipisahkan secara tegas ke dalam Presentation Tier (Modular Vanilla JS), Application Tier (Node.js + Express Controllers, Services, Middlewares), dan Data Tier (Repositories + MySQL 3NF).</p></div>
     <div class="cards">
-      <article class="card"><span class="k">Architecture</span><b class="big">3NF<small>Layered</small></b><p>Strict Routes → Controllers → Services → Repositories separation.</p></article>
-      <article class="card"><span class="k">Shoppers</span><h3>Catalog, PDP sizes, wishlist, cart, checkout &amp; invoice</h3><p>Guest browsing with persistent state, promo codes (`KAINEA10`, `NUSANTARA100`), and order timeline tracking.</p></article>
-      <article class="card"><span class="k">Admin Console</span><h3>KPIs, product CRUD, logistics &amp; customer directory</h3><p>Revenue metrics, low-stock alerts, payment status control, and role-protected routes.</p></article>
+      <article class="card"><span class="k">Frontend</span><h3>Modular Vanilla JS SPA</h3><p>Terpecah rapi menjadi `config`, `state`, `api`, dan `components` untuk katalog, PDP `/product/:slug`, mini-cart drawer, checkout &amp; portal akun.</p></article>
+      <article class="card"><span class="k">Backend</span><h3>Node.js + Express.js</h3><p>Middleware `auth`, `error`, `i18n`, dan `idempotency`, verifikasi webhook `SHA-512`, serta serverless entry `api/index.js` di Vercel.</p></article>
+      <article class="card"><span class="k">Database</span><h3>MySQL 3NF Normalized</h3><p>Skema relasional ternormalisasi (`schema.sql` &amp; `seed.sql`) untuk user, produk, varian ukuran (`S/M/L/XL`), voucher &amp; transaksi order.</p></article>
     </div>
-    <figure class="review-feature">
-      <span class="stars" role="img" aria-label="Architecture highlight">★★★★★</span>
-      <blockquote><p>“Engineered with <mark>clean layered separation (Controllers, Services, Repositories), idempotency keys, i18n middleware, and SHA-512 webhook verification</mark>.”</p></blockquote>
-      <figcaption><b>e-commerce-kainea</b><span>Node.js · Express.js · MySQL 3NF · Serverless Vercel Ready</span></figcaption>
-    </figure>
   </section>
 
-  <section class="cs" id="cs-positioning" aria-labelledby="cs-positioning-h">
-    <p class="eyebrow">Brand &amp; visual direction</p>
-    <h2 id="cs-positioning-h">Editorial minimalism celebrating The Makers, The Keepers, and The Storytellers.</h2>
-    <blockquote class="case-quote">
-      <span class="k">Design philosophy</span>
-      <p><span class="hl">Contemporary Nusantara heritage.</span> Letting ATBM woven motifs, regional provenance, and crisp tailoring shine.</p>
-    </blockquote>
-    <h3 class="cs-sub">The visual palette behind KAINÈA</h3>
+  <section class="cs" id="cs-design" aria-labelledby="cs-design-h">
+    <p class="eyebrow">Desain &amp; Palet Warna</p>
+    <h2 id="cs-design-h">Minimalisme editorial agar motif tenun Nusantara menjadi pusat perhatian.</h2>
+    <div class="cs-body"><p>Tata letak galeri lapang dengan kontras tinggi memadukan warna netral kertas galeri, warna tanah tenun NTT, dan hijau lumut Kenari.</p></div>
     <div class="palette-opts">
       <div class="pal pal-c">
         <div class="dots-card">
@@ -849,296 +882,422 @@
         </div>
       </div>
     </div>
-    <div class="cs-body"><p>Each garment highlights regional Indonesian weaving — from <strong>Helong Blouse</strong> and <strong>Kenari Pantar</strong> to <strong>Lamaholot</strong> and <strong>Timor Lorosae</strong>.</p></div>
-    <h3 class="cs-sub">Regional textile lookbook on the storefront</h3>
-    <div class="carousel" id="prod-carousel">
-      <button class="car-btn prev" type="button" aria-label="Previous items"><span aria-hidden="true">←</span></button>
-      <div class="car-track" id="prod-track" tabindex="0" aria-label="KAINÈA lookbook photos">
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m1.jpg" alt="Helong Blouse traditional motif" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Helong Blouse</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m2.jpg" alt="Kenari Pantar woven dress" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Kenari Pantar</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m3.jpg" alt="Lamaholot traditional attire" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Lamaholot</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m4.jpg" alt="Timor Lorosae woven dress" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Timor Lorosae</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m5.jpg" alt="Editorial woven ensemble 05" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Savu Silhouette</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m6.jpg" alt="Editorial woven ensemble 06" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Rote Heritage</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m7.jpg" alt="Editorial woven ensemble 07" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Sumba Ikat</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m8.jpg" alt="Editorial woven ensemble 08" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Flores Drape</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m9.jpg" alt="Editorial woven ensemble 09" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Alor Weave</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m10.jpg" alt="Editorial woven ensemble 10" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Ende Motif</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m11.jpg" alt="Editorial woven ensemble 11" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Manggarai Cut</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/kainea-m12.jpg" alt="Editorial woven ensemble 12" loading="lazy" decoding="async" style="object-position:50% 20%"></div><figcaption>Lembata Artisanal</figcaption></figure>
-      </div>
-      <button class="car-btn next" type="button" aria-label="Next items"><span aria-hidden="true">→</span></button>
-    </div>
   </section>
 
-  <section class="cs" id="cs-pricing" aria-labelledby="cs-pricing-h">
-    <p class="eyebrow">Layered backend &amp; frontend</p>
-    <h2 id="cs-pricing-h">Clean separation across presentation, services, repositories, and SQL schema.</h2>
-    <div class="cs-body"><p>Each feature — auth, product variants, shipping calculation, vouchers, orders, and Snap payment simulation — flows cleanly through dedicated middlewares, controllers, services, and repositories.</p></div>
-    <div class="cards">
-      <article class="card"><span class="k">Presentation</span><b class="big">SPA</b><p>Modular Vanilla JS (`config`, `state`, `api`, `components`) with mini-cart drawer &amp; clean URLs.</p></article>
-      <article class="card"><span class="k">Application</span><b class="big">API</b><p>Express controllers + i18n, auth, error &amp; idempotency middlewares.</p></article>
-      <article class="card"><span class="k">Database</span><b class="big">3NF</b><p>Normalized MySQL tables with seed data &amp; atomic stock transactions.</p></article>
-    </div>
-  </section>
-
-  <section class="cs" id="cs-gtm" aria-labelledby="cs-gtm-h">
-    <p class="eyebrow">Checkout &amp; conversion engineering</p>
-    <h2 id="cs-gtm-h">Full Snap Payment Simulator, retention psychology, and serverless deployment.</h2>
-    <div class="cs-body"><p>Beyond catalog browsing, KAINÈA implements real-world checkout mechanics — dynamic QRIS generation, multi-bank Virtual Accounts, 3DS OTP verification, and `STAY15` exit-intent recovery.</p></div>
-    <div class="case-split ig">
-      <figure class="shot">
-        <div class="ph has-img" style="--ar:4/5"><img src="images/mw-kainea.png" alt="KAINÈA live storefront interface screenshot" loading="lazy" decoding="async" style="object-fit:cover;object-position:left top"></div>
-        <figcaption style="margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)">Live storefront · <a href="https://kainea.vercel.app/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Open KAINÈA ↗</a></figcaption>
-      </figure>
-      <div class="gtm-right">
-        <div class="gv-c">
-          <ol class="growth-tl" role="list">
-            <li><span class="gt-when">01 · Snap Simulator</span><b>QRIS, VA &amp; 3DS OTP</b><span>Interactive Midtrans-style modal with live QR code, VA numbers (BCA/Mandiri/BNI/BRI), &amp; SHA-512 webhook</span></li>
-            <li><span class="gt-when">02 · Retention</span><b>Exit-Intent `STAY15`</b><span>Countdown 15% recovery offer triggered when a cart user moves to leave without a promo code</span></li>
-            <li><span class="gt-when">03 · Lifecycle</span><b>Invoices &amp; Restock</b><span>Printable invoices, delivery timeline, pending payment retry, &amp; auto-restock on order cancellation</span></li>
-            <li><span class="gt-when">04 · Deploy</span><b>Vercel Serverless + API</b><span>Deployed cleanly on Vercel (`api/index.js`) with CORS &amp; environment isolation</span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-    <h3 class="cs-sub">Across my 5 featured projects</h3>
-    <div class="carousel booths" id="booth-carousel">
-      <button class="car-btn prev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span></button>
-      <div class="car-track" id="booth-track" tabindex="0" aria-label="Featured portfolio project gallery">
-        <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-kainea.jpg" alt="KAINÈA e-commerce storefront" loading="lazy" decoding="async"></div><figcaption>KAINÈA E-Commerce</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-energeov.jpg" alt="ENERGEOV Geothermal DSS" loading="lazy" decoding="async"></div><figcaption>ENERGEOV 3D WebGIS</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-limbt.jpg" alt="LIMBT Audio 64-bit VST3/AU plugin suite" loading="lazy" decoding="async"></div><figcaption>LIMBT Master DSP</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/limbt-studio.jpg" alt="LIMBT Studio Suite mixing and mastering web platform" loading="lazy" decoding="async"></div><figcaption>LIMBT Studio Suite</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/limbt-synth.jpg" alt="LIMBT Synth Pro VST3 synthesizer plugin" loading="lazy" decoding="async"></div><figcaption>LIMBT Synth Pro</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/limbt-vox.jpg" alt="LIMBT Vox Pro vocal processor plugin" loading="lazy" decoding="async"></div><figcaption>LIMBT Vox Pro</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-naturent.jpg" alt="Naturent Java rental system" loading="lazy" decoding="async"></div><figcaption>Naturent Java CRUD</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-apd.jpg" alt="Deteksi_APDK3 YOLO PPE Detection" loading="lazy" decoding="async"></div><figcaption>Deteksi_APDK3 YOLO</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/kainea-1.jpg" alt="KAINÈA woven collection 1" loading="lazy" decoding="async"></div><figcaption>Tenun Collection I</figcaption></figure>
-        <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/kainea-2.jpg" alt="KAINÈA woven collection 2" loading="lazy" decoding="async"></div><figcaption>Tenun Collection II</figcaption></figure>
-      </div>
-      <button class="car-btn next" type="button" aria-label="Next project"><span aria-hidden="true">→</span></button>
-    </div>
-  </section>
-
-  <section class="cs" id="cs-eras" aria-labelledby="cs-eras-h">
-    <p class="eyebrow">Key engineering pillars</p>
-    <h2 id="cs-eras-h">Four architectural decisions that kept KAINÈA fast, safe, and extensible.</h2>
+  <section class="cs" id="cs-func" aria-labelledby="cs-func-h">
+    <p class="eyebrow">Fungsionalitas Utama</p>
+    <h2 id="cs-func-h">Alur belanja e-commerce lengkap dari eksplorasi tamu hingga Backoffice Admin.</h2>
     <ol class="steps" role="list">
-      <li><span class="sn">01</span><div><h3>Layered backend pattern</h3><p>Separating routes, controllers, services, and repositories keeps business rules clean and testable.</p></div></li>
-      <li><span class="sn">02</span><div><h3>Idempotent transactions</h3><p>Idempotency middleware prevents duplicate orders and double-charged webhook callbacks.</p></div></li>
-      <li><span class="sn">03</span><div><h3>3NF schema &amp; real-time stock</h3><p>Relational normalization across products, variants, vouchers, and orders ensures zero overselling.</p></div></li>
-      <li><span class="sn">04</span><div><h3>Zero-bloat modular JS</h3><p>Custom SPA state &amp; component modules deliver instant transitions without heavy bundle bloat.</p></div></li>
+      <li><span class="sn">01</span><div><h3>Eksplorasi &amp; Wishlist Tamu</h3><p>Filter Women/Men/Accessories, pencarian motif/daerah, pengurutan harga, dan wishlist tanpa wajib login.</p></div></li>
+      <li><span class="sn">02</span><div><h3>PDP &amp; Stok Ukuran Real-Time</h3><p>Detail teknik tenun, panduan perawatan, dan stok dinamis per varian ukuran (`S`, `M`, `L`, `XL`, `All Size`).</p></div></li>
+      <li><span class="sn">03</span><div><h3>Snap Payment Simulator</h3><p>QRIS dinamis asli (`qrcode`), Virtual Account BCA/Mandiri/BNI/BRI, Kartu Kredit 3DS OTP (`112233`), &amp; promo `KAINEA10` / `STAY15`.</p></div></li>
+      <li><span class="sn">04</span><div><h3>Portal Pelanggan &amp; Admin KPI</h3><p>Cetak invoice resmi, lacak pengiriman, batalkan order (auto-restock), dan dashboard KPI revenue &amp; stok menipis.</p></div></li>
     </ol>
-    <h3 class="cs-sub">By the numbers</h3>
-    <div class="case-stats">
-      <div class="stat"><b>5</b><span>featured engineering projects on GitHub @Limbot3</span></div>
-      <div class="stat"><b>13</b><span>verified licenses &amp; international certifications</span></div>
-      <div class="stat"><b>7</b><span>native 64-bit audio DSP plugins in LIMBT Audio</span></div>
-      <div class="stat"><b>2026</b><span>active Web Developer Internship at Atma Jaya</span></div>
-    </div>
   </section>
 
-  <section class="cs" id="cs-results" aria-labelledby="cs-results-h">
-    <p class="eyebrow">Credentials &amp; capabilities</p>
-    <h2 id="cs-results-h">Backed by 13+ verified global certifications and a multidisciplinary stack.</h2>
-    <h3 class="cs-sub">Licenses &amp; certifications</h3>
-    <div class="cs-body"><p>Continuous learning across Information Systems, Deep Learning, AI Governance, Cloud/OS, and Product Design.</p></div>
-    <div class="reviews" id="reviews">
-      <div class="reviews-track" id="reviews-track">
-        <figure class="rv"><span class="rv-tag">Jun 2026</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“IS/IT Governance — Enterprise IT alignment, governance frameworks, and strategic risk management.”</p></blockquote><figcaption><b>University of Minnesota</b><span>ID: SVJ9QE9SL095</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Specialization</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Deep Learning Specialization — Convolutional Neural Networks (CNN), sequence models, and applied machine learning.”</p></blockquote><figcaption><b>DeepLearning.AI</b><span>ID: 7HAW8EI2YDKR</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Specialization</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Information Systems — Software business strategy, enterprise systems analysis, and architecture.”</p></blockquote><figcaption><b>University of Minnesota</b><span>ID: GMLFXJA9TJZB</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Apr 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“HCIA-AI V3.5 Course — Huawei Certified ICT Associate in Artificial Intelligence &amp; neural computing.”</p></blockquote><figcaption><b>Huawei</b><span>ID: EBG20250406009945</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Apr 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Big Data, Artificial Intelligence, and Ethics — Responsible AI pipelines and large-scale data governance.”</p></blockquote><figcaption><b>UC Davis</b><span>ID: EMNLMPV6PRD</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Nov 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Supply Chain Logistics — Inventory management systems, transportation networks, and operational logistics.”</p></blockquote><figcaption><b>Rutgers University</b><span>ID: IFTBSRP3K514</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">May 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Construction Project Management — Scheduling, project controls, and cross-functional execution.”</p></blockquote><figcaption><b>Columbia University</b><span>ID: 841WC55TIXGX</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Apr 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Operating Systems and You: Becoming a Power User — Linux/OS administration, processes, and filesystems.”</p></blockquote><figcaption><b>Google</b><span>ID: NFYR6KGNDQHL</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">Apr 2025</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Safety in the Utility Industry &amp; Red Hat Enterprise Training — Industrial safety &amp; enterprise Linux foundations.”</p></blockquote><figcaption><b>Univ. at Buffalo &amp; Red Hat</b><span>ID: U1AAOZYYR6LF</span></figcaption></figure>
-        <figure class="rv"><span class="rv-tag">2023</span><span class="stars" role="img" aria-label="Verified credential">★★★★★</span><blockquote><p>“Certified Data Science (Dibimbing) &amp; Figma UI/UX Design Tools (MySkill) — Analytics &amp; interactive prototyping.”</p></blockquote><figcaption><b>Dibimbing &amp; MySkill</b><span>Aug – Sep 2023</span></figcaption></figure>
+  <section class="cs" id="cs-access" aria-labelledby="cs-acc-h">
+    <div class="access-box">
+      <div>
+        <span class="k">Akses Lengkap</span>
+        <h3 id="cs-acc-h">Coba langsung platform KAINÈA</h3>
+        <p>Untuk menjelajahi katalog wastra, simulasi checkout QRIS/VA, dan kode sumber lengkapnya, akses melalui tautan resmi berikut.</p>
       </div>
-    </div>
-    <h3 class="cs-sub">Core technical focus across the 5 projects</h3>
-    <div class="cs-body"><p>From full-stack Node.js/Express &amp; 3D WebGIS platforms to C++17 native audio DSP, Java desktop systems, and Python YOLO vision.</p></div>
-    <div class="bars" role="img" aria-label="Core technical focus: Full-Stack Web 95%, Audio DSP & Systems 90%, AI & Vision 85%">
-      <div class="bar-row"><span>Full-Stack Web</span><div class="bar-track"><i style="--w:95%"></i></div><b>Node · Web</b></div>
-      <div class="bar-row"><span>DSP &amp; Desktop</span><div class="bar-track"><i style="--w:90%"></i></div><b>C++ · Java</b></div>
-      <div class="bar-row"><span>AI &amp; Vision</span><div class="bar-track"><i style="--w:85%"></i></div><b>YOLO · Py</b></div>
-    </div>
-  </section>
-
-  <section class="cs" id="cs-reflection" aria-labelledby="cs-reflection-h">
-    <p class="eyebrow">Reflection</p>
-    <h2 id="cs-reflection-h">What building KAINÈA end-to-end taught me.</h2>
-    <div class="cards">
-      <article class="card"><span class="n">1</span><h3>Architecture scales confidence</h3><p>Layered controllers, services, and repositories make complex checkout, voucher, and restock flows predictable.</p></article>
-      <article class="card"><span class="n">2</span><h3>UX drives conversion</h3><p>Details like instant size availability, Snap QRIS clarity, and `STAY15` recovery make shoppers complete orders smoothly.</p></article>
-      <article class="card"><span class="n">3</span><h3>Technology can preserve culture</h3><p>Giving regional Indonesian textiles a modern digital home connects local ATBM artisans with wider audiences :)</p></article>
+      <div class="actions">
+        <a class="btn pill" href="https://kainea.vercel.app/" target="_blank" rel="noopener">kainea.vercel.app ↗</a>
+        <a class="btn text" href="https://github.com/Limbot3/e-commerce-kainea" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
     </div>
   </section>
 
   <section class="case-next" aria-labelledby="case-next-h">
-    <p class="eyebrow" id="case-next-h">Up next</p>
+    <p class="eyebrow" id="case-next-h">Tab Project Berikutnya</p>
     <div class="next-grid">
-      <a class="next-card" href="#energeov"><span class="k">Case study 02</span><h3>ENERGEOV · Geothermal DSS</h3><p>3D WebGIS &amp; hybrid AHP-SAW decision support platform for eco-compliant geothermal exploration.</p><span class="go">Read case study →</span></a>
-      <a class="next-card" href="#about"><span class="k">About</span><h3>Get to know me</h3><p>My journey from East Nusa Tenggara &amp; Philosophy to Information Systems at Atma Jaya.</p><span class="go">Read more →</span></a>
-    </div>
-    <div class="actions">
-      <a class="btn pill" href="https://kainea.vercel.app/" target="_blank" rel="noopener">Visit live site ↗</a>
-      <a class="btn text" href="https://github.com/Limbot3/e-commerce-kainea" target="_blank" rel="noopener">GitHub repo ↗</a>
-      <a class="btn text case-contact" href="https://www.linkedin.com/in/marianuswilliambalawawin" target="_blank" rel="noopener">Contact me</a>
+      <a class="next-card" href="#energeov"><span class="k">Project 02</span><h3>ENERGEOV · Geothermal DSS</h3><p>Platform 3D WebGIS &amp; hybrid AHP-SAW dengan veto hukum spasial untuk eksplorasi panas bumi.</p><span class="go">Buka tab ENERGEOV →</span></a>
+      <a class="next-card" href="#work"><span class="k">Semua Work</span><h3>Kembali ke daftar Work</h3><p>Lihat seluruh 4 platform live yang telah dibangun.</p><span class="go">Lihat daftar →</span></a>
     </div>
   </section>
 </section>
 
+<!-- ==================== TAB 02: ENERGEOV ==================== -->
 <section class="case" id="case-view-2" hidden aria-labelledby="sel-title">
   <header class="case-top" id="case-top-2">
     <a class="case-back" href="#work"><span aria-hidden="true">←</span> Back to work</a>
   </header>
+  <nav class="proj-tabs" aria-label="Switch hosted project"><a href="#kainea" class="">01 · KAINÈA</a><a href="#energeov" class="active">02 · ENERGEOV</a><a href="#limbt" class="">03 · LIMBT Audio</a><a href="#scriptalab" class="">04 · ScriptaLAB</a></nav>
 
-  <div class="case-hero" id="sel-tldr">
-    <p class="case-client"><i>EG</i>ENERGEOV · Lead System Developer · Universitas Atma Jaya</p>
-    <h1 id="sel-title">I engineered a 3D WebGIS &amp; hybrid AHP-SAW platform for <em>geothermal exploration</em>.</h1>
-    <ul class="case-tags" role="list">
-      <li>Decision Support System</li><li>3D WebGIS</li><li>Hybrid AHP-SAW</li><li>Binary Spatial Veto</li><li>Clean Energy</li>
-    </ul>
-    <div class="case-tldr" style="grid-template-columns:minmax(0,1fr)">
-      <div>
-        <p class="eyebrow">TL;DR</p>
-        <p class="case-lead">ENERGEOV (<a href="https://www.energeov.com/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">energeov.com ↗</a>) is a 3D WebGIS Geospatial Decision Support System built to prioritize eco-friendly, regulation-compliant geothermal exploration sites across East Nusa Tenggara and Indonesia.</p>
-        <p class="case-lead" style="margin-top:14px">I integrated <b>Analytical Hierarchy Process (AHP)</b> pairwise calibration (<code>CR &le; 0.10</code>) across 4 criteria (Estimated Reserve MWe, Surface Temp, Reservoir Temp, Area km&sup2;) with <b>Simple Additive Weighting (SAW)</b> and <b>Binary Spatial Legal Veto</b> rules aligned with <b>UU No. 21/2014, UU No. 5/1990, PP No. 28/2011</b>, plus ESMAP, UNFC-2009, IGA, SNI 13-6482, and IFC standards.</p>
-      </div>
+  <div class="case-hero case-hero-center" id="sel-tldr">
+    <p class="case-client"><i>EG</i>ENERGEOV · 3D WebGIS Geothermal Exploration Platform</p>
+    <h1 id="sel-title">Menyatukan akurasi <em>AHP-SAW</em> dan proteksi hukum spasial 3D WebGIS.</h1>
+    <p class="case-sublead">Sistem Pendukung Keputusan eksplorasi panas bumi berbasis WebGIS 3D yang mengevaluasi potensi energi terbarukan secara matematis sekaligus melindungi kawasan konservasi sesuai regulasi kehutanan Indonesia.</p>
+    <div class="actions">
+      <a class="btn pill" href="https://www.energeov.com/" target="_blank" rel="noopener">Akses ENERGEOV Live ↗</a>
     </div>
-    <dl class="case-meta">
-      <div><dt>Role</dt><dd>System Developer &amp; Researcher</dd></div>
-      <div><dt>Affiliation</dt><dd>Information Systems, Atma Jaya Catholic Univ.</dd></div>
-      <div><dt>Methodology</dt><dd>Hybrid AHP-SAW + Binary Spatial Legal Veto</dd></div>
-      <div><dt>Tech Stack</dt><dd>Node.js, Express, MySQL, 3D WebGIS (CesiumJS)</dd></div>
-    </dl>
-    <div class="case-shots">
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-energeov.jpg" alt="ENERGEOV Geothermal Exploration Decision Support System" loading="lazy" decoding="async"></div><figcaption>Executive WebGIS portal</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/geo-cek.jpg" alt="Active geothermal steam vent surrounded by forest conservation terrain" loading="lazy" decoding="async"></div><figcaption>Geothermal terrain &amp; forest</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:4/5"><img src="images/geo-cover.jpg" alt="Geothermal power generation facility at dusk" loading="lazy" decoding="async"></div><figcaption>Clean baseload energy</figcaption></figure>
+    <div class="case-wide-img">
+      <div class="ph has-img"><img src="images/hero-energeov.jpg" alt="ENERGEOV 3D WebGIS geothermal exploration decision support platform" loading="lazy" decoding="async"></div>
     </div>
     <div class="case-stats hero-stats">
-      <div class="stat"><b>AHP+SAW</b><span>hybrid multi-criteria decision engine</span></div>
-      <div class="stat"><b>3D</b><span>WebGIS spatial terrain &amp; executive visualization</span></div>
-      <div class="stat"><b>CR ≤ 0.10</b><span>automated pairwise consistency verification</span></div>
-      <div class="stat"><b>Veto</b><span>binary legal veto protecting nature reserves</span></div>
+      <div class="stat"><b>AHP+SAW</b><span>Mesin komputasi hibrida multi-kriteria (C1–C4)</span></div>
+      <div class="stat"><b>CR ≤ 0.10</b><span>Validasi otomatis konsistensi bobot berpasangan</span></div>
+      <div class="stat"><b>3D</b><span>Visualisasi lanskap prospek panas bumi via CesiumJS</span></div>
+      <div class="stat"><b>Veto</b><span>Stage-gate hukum spasial (UU No. 21/2014 &amp; UU No. 5/1990)</span></div>
     </div>
   </div>
 
-  <nav class="case-toc" id="case-toc-2" aria-label="Case study sections">
-    <button type="button" data-to="sel-tldr">TL;DR</button>
-    <button type="button" data-to="sel-problem">Problem</button>
-    <button type="button" data-to="sel-audience">Stakeholders</button>
-    <button type="button" data-to="sel-owned">Methodology</button>
-    <button type="button" data-to="sel-vendor">Spatial Veto</button>
-    <button type="button" data-to="sel-gtm">System Flow</button>
-    <button type="button" data-to="sel-results">Other Projects</button>
-    <button type="button" data-to="sel-reflection">Reflection</button>
+  <nav class="case-toc" id="case-toc-2" aria-label="ENERGEOV sections">
+    <button type="button" data-to="sel-tldr">Overview</button>
+    <button type="button" data-to="sel-philosophy">Filosofi &amp; Masalah</button>
+    <button type="button" data-to="sel-tech">Tech Stack</button>
+    <button type="button" data-to="sel-design">Desain &amp; Palet</button>
+    <button type="button" data-to="sel-func">Fungsional</button>
+    <button type="button" data-to="sel-access">Akses Lengkap</button>
   </nav>
 
-  <section class="cs" id="sel-problem" aria-labelledby="sel-problem-h">
-    <p class="eyebrow">The problem</p>
-    <h2 id="sel-problem-h">High geothermal potential often overlaps sensitive ecosystems and complex forestry laws.</h2>
-    <div class="cs-body">
-      <p>Indonesia holds vast geothermal reserves, yet early-stage exploration prioritization must balance geological heat potential against strict conservation statutes (UU No. 21/2014, UU No. 5/1990, PP No. 28/2011).</p>
-      <p>Relying on weighted spreadsheets alone risks ranking prospects inside <strong>Cagar Alam (strict nature reserves)</strong> — so the engine needed both mathematical rigor and legal spatial veto enforcement.</p>
+  <section class="cs" id="sel-philosophy" aria-labelledby="sel-phi-h">
+    <p class="eyebrow">Filosofi &amp; Masalah yang Diatasi</p>
+    <div class="split-showcase">
+      <div class="split-left">
+        <div class="split-year">2026</div>
+        <div class="split-tags">
+          <span>3D WebGIS</span><span>AHP-SAW</span><span>Spatial Veto</span><span>Clean Energy</span>
+        </div>
+        <p class="split-note"><strong>Masalah yang diatasi:</strong> Penilaian prospek panas bumi berbasis bobot angka sering meloloskan lokasi bersuhu tinggi meskipun berada di dalam <strong>Cagar Alam</strong> atau kawasan lindung, serta rawan bias subjektivitas pembobotan.</p>
+        <div class="actions">
+          <a class="btn pill" href="https://www.energeov.com/" target="_blank" rel="noopener">Buka ENERGEOV ↗</a>
+        </div>
+      </div>
+      <div class="split-right">
+        <h2 id="sel-phi-h" class="split-philosophy">Transisi energi bersih <em>tidak boleh mengorbankan konservasi</em> — setiap keputusan wajib terukur dan patuh hukum.</h2>
+        <div class="grid-2x2">
+          <figure class="shot"><div class="ph has-img"><img src="images/work-energeov.jpg" alt="ENERGEOV brand identity" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/geo-cek.jpg" alt="Geothermal surface manifest and forest" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/geo-cover.jpg" alt="Geothermal power plant facility" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/hero-energeov.jpg" alt="ENERGEOV WebGIS 3D executive panel" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
     </div>
     <div class="cards">
-      <article class="card"><span class="n">1</span><h3>Multi-criteria complexity</h3><p>Estimated MWe reserves, surface temperature, reservoir temperature, and prospect area must be weighted systematically.</p></article>
-      <article class="card"><span class="n">2</span><h3>Subjective weighting</h3><p>Without automated Consistency Ratio checks (CR ≤ 0.10), manual criterion weights introduce bias.</p></article>
-      <article class="card"><span class="n">3</span><h3>Regulatory red lines</h3><p>High thermal scores must never override protected wildlife habitats or restricted conservation boundaries.</p></article>
+      <article class="card"><span class="n">1</span><h3>Bias pembobotan pakar</h3><p>Mengunci kalibrasi berpasangan 4 kriteria (`C1` MWe, `C2` Suhu Permukaan, `C3` Suhu Reservoir, `C4` Luas Area) dengan cek otomatis `CR ≤ 0.10`.</p></article>
+      <article class="card"><span class="n">2</span><h3>Konflik tata ruang hutan</h3><p>Menegakkan *Binary Spatial Legal Veto* (`v_i = 0`) yang langsung mendiskualifikasi area dalam Cagar Alam sesuai UU No. 21/2014.</p></article>
+      <article class="card"><span class="n">3</span><h3>Standar pelaporan terpadu</h3><p>Menyelaraskan output kelayakan dengan kerangka ESMAP, UNFC-2009, IGA, SNI 13-6482, dan IFC Performance Standards (PS1–PS7).</p></article>
     </div>
   </section>
 
-  <section class="cs" id="sel-audience" aria-labelledby="sel-audience-h">
-    <p class="eyebrow">Decision stakeholders</p>
-    <h2 id="sel-audience-h">Built for energy planners, researchers, and executive decision-makers.</h2>
-    <div class="cards two">
-      <article class="card"><span class="k">Technical Analysts</span><h3>Calibrate AHP weights, submit exploration data &amp; audit logs</h3><p>RBAC-protected workflow with document uploads, consistency validation, and scenario persistence.</p></article>
-      <article class="card"><span class="k">Executive Reviewers</span><h3>Inspect ranked exploration priorities on a 3D WebGIS panel</h3><p>Interactive CesiumJS terrain, transparent stage-gate status, and international standard reporting.</p></article>
-    </div>
-  </section>
-
-  <section class="cs" id="sel-owned" aria-labelledby="sel-owned-h">
-    <p class="eyebrow">What I built</p>
-    <h2 id="sel-owned-h">End-to-end Node.js MCDM engine paired with 3D WebGIS visualization.</h2>
-
-    <h3 class="cs-sub">Core mission</h3>
-    <blockquote class="case-quote">
-      <span class="k">System objective</span>
-      <p><span class="hl">Accelerating clean geothermal energy transition</span> through transparent hybrid AHP-SAW prioritization and legally compliant 3D WebGIS intelligence.</p>
-    </blockquote>
-    <div class="cs-body">
-      <p>I built the Node.js &amp; Express backend (`ahpEngine.js`, `sawEngine.js`, RBAC &amp; audit controllers, MySQL persistence) powering the <strong>ENERGEOV Executive Panel</strong> (<a href="https://www.energeov.com/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">energeov.com ↗</a>).</p>
-    </div>
-
-    <h3 class="cs-sub">Three-layer decision architecture</h3>
+  <section class="cs" id="sel-tech" aria-labelledby="sel-tech-h">
+    <p class="eyebrow">Teknologi &amp; Arsitektur</p>
+    <h2 id="sel-tech-h">Node.js + Express MCDM Engine berpadu dengan CesiumJS 3D WebGIS &amp; MySQL.</h2>
+    <div class="cs-body"><p>Engine perhitungan `ahpEngine.js` dan `sawEngine.js` berjalan di sisi server Node.js/Express dengan proteksi Helmet, JWT + RBAC middleware, unggah dokumen teknis, dan audit trail penuh.</p></div>
     <div class="cards">
-      <article class="card"><span class="n">1</span><h3>AHP Engine</h3><p>Computes pairwise criterion eigenvectors for C1–C4 and enforces Consistency Ratio ≤ 0.10.</p></article>
-      <article class="card"><span class="n">2</span><h3>SAW Scoring Engine</h3><p>Normalizes benefit criteria across candidate geothermal sites to compute comparable preference scores.</p></article>
-      <article class="card"><span class="n">3</span><h3>3D WebGIS &amp; Audit</h3><p>Renders geospatial prospects in CesiumJS alongside licensing, tickets, and full audit trails.</p></article>
+      <article class="card"><span class="k">Frontend &amp; GIS</span><h3>CesiumJS 3D WebGIS</h3><p>Visualisasi topografi geospasial 3D, inspeksi batas zona konservasi, serta dashboard eksekutif interaktif.</p></article>
+      <article class="card"><span class="k">Decision Engine</span><h3>Node.js AHP-SAW + Veto</h3><p>Komputasi eigenvector AHP, normalisasi SAW, serta stage-gate legal veto spasial secara deterministik.</p></article>
+      <article class="card"><span class="k">Data &amp; Security</span><h3>MySQL · JWT · RBAC</h3><p>Pemisahan hak akses analis, validator, dan eksekutif disertai log audit &amp; manajemen lisensi/tiket.</p></article>
     </div>
   </section>
 
-  <section class="cs" id="sel-vendor" aria-labelledby="sel-vendor-h">
-    <p class="eyebrow">Binary spatial legal veto</p>
-    <h2 id="sel-vendor-h">Strict conservation zones are vetoed automatically. <button type="button" class="turtle" id="turtle" aria-label="Click the conservation turtle"><svg viewBox="0 0 64 44" aria-hidden="true"><g class="t-body"><ellipse cx="17" cy="35" rx="6" ry="4" fill="#8A9C45"/><ellipse cx="42" cy="35" rx="6" ry="4" fill="#8A9C45"/><path d="M6 28 L1 31 L6 31 Z" fill="#8A9C45"/><circle class="t-head" cx="55" cy="25" r="6.5" fill="#8A9C45"/><circle cx="57.5" cy="23.5" r="1.4" fill="#393027"/><path d="M5 30 C5 14 18 6 30 6 C42 6 52 14 52 30 Z" fill="#9BAD50" stroke="#393027" stroke-width="2"/><path d="M15 29 L19 17 L30 13 L41 17 L45 29 M19 17 L28 22 L30 29 M41 17 L32 22 L30 29 M28 22 L32 22" fill="none" stroke="#393027" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/><path d="M3 30 H54" stroke="#393027" stroke-width="2" stroke-linecap="round"/></g></svg><span class="turtle-tip" role="status" aria-live="polite"></span></button></h2>
-    <div class="cs-body">
-      <p>In standard weighted-sum models, an extreme thermal gradient can accidentally outscore an environmental restriction. ENERGEOV enforces a <strong>Stage-Gate Binary Spatial Legal Veto</strong> (<em>v<sub>i</sub></em> = 0) aligned with Indonesian forestry law.</p>
-      <p>Prospects inside <strong>Cagar Alam</strong> are disqualified automatically, while protected parks trigger conditional regulatory review — ensuring <strong>clean energy never comes at the expense of ecological compliance</strong>.</p>
+  <section class="cs" id="sel-design" aria-labelledby="sel-design-h">
+    <p class="eyebrow">Desain &amp; Palet Warna</p>
+    <h2 id="sel-design-h">Palet hutan panas bumi yang tegas, tenang, dan mudah dibaca di ruang kendali.</h2>
+    <div class="cs-body"><p>Menggunakan dominasi hijau hutan dalam dan abu-abu basalt untuk ketenangan visual analis, dengan aksen *Clean Volt Lime* (`#81D343`) untuk penanda potensi kelayakan tinggi.</p></div>
+    <div class="palette-opts">
+      <div class="pal pal-c">
+        <div class="dots-card">
+          <div class="dots-row" aria-hidden="true"><span style="background:#1E3A20"></span><span style="background:#467F26"></span><span style="background:#81D343"></span><span style="background:#253732"></span><span style="background:#ECEEE7"></span></div>
+          <div class="dots">
+          <div class="dot"><span class="dot-c" style="background:#1E3A20"></span><b>Geothermal Forest</b><span>#1E3A20</span></div>
+          <div class="dot"><span class="dot-c" style="background:#467F26"></span><b>Canopy Green</b><span>#467F26</span></div>
+          <div class="dot"><span class="dot-c" style="background:#81D343"></span><b>Clean Volt Lime</b><span>#81D343</span></div>
+          <div class="dot"><span class="dot-c" style="background:#253732"></span><b>Basalt Slate</b><span>#253732</span></div>
+          <div class="dot"><span class="dot-c" style="background:#ECEEE7"></span><b>Mineral Mist</b><span>#ECEEE7</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="cs" id="sel-gtm" aria-labelledby="sel-gtm-h">
-    <p class="eyebrow">Decision pipeline</p>
-    <h2 id="sel-gtm-h">From geospatial submission to executive feasibility ranking in 6 stages.</h2>
-    <ol class="htl" role="list" tabindex="0" aria-label="ENERGEOV decision pipeline">
-        <li><span class="gt-when">Stage 01</span><b>Prospect Input</b><span>Submit C1–C4 geothermal parameters, coordinates &amp; supporting documents</span></li>
-        <li><span class="gt-when">Stage 02</span><b>Spatial Veto</b><span>Screen boundaries against Cagar Alam &amp; protected forestry statutes</span></li>
-        <li><span class="gt-when">Stage 03</span><b>AHP Calibration</b><span>Compute pairwise priority vectors &amp; verify Consistency Ratio ≤ 0.10</span></li>
-        <li><span class="gt-when">Stage 04</span><b>SAW Matrix</b><span>Normalize criteria across all legally compliant candidate sites</span></li>
-        <li><span class="gt-when">Stage 05</span><b>Priority Rank</b><span>Generate composite feasibility scores aligned with ESMAP &amp; SNI standards</span></li>
-        <li><span class="gt-when">Stage 06</span><b>3D WebGIS</b><span>Visualize prioritized sites on <a href="https://www.energeov.com/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">energeov.com ↗</a></span></li>
+  <section class="cs" id="sel-func" aria-labelledby="sel-func-h">
+    <p class="eyebrow">Fungsionalitas Utama <button type="button" class="turtle" id="turtle" aria-label="Click the conservation turtle"><svg viewBox="0 0 64 44" aria-hidden="true"><g class="t-body"><ellipse cx="17" cy="35" rx="6" ry="4" fill="#8A9C45"/><ellipse cx="42" cy="35" rx="6" ry="4" fill="#8A9C45"/><path d="M6 28 L1 31 L6 31 Z" fill="#8A9C45"/><circle class="t-head" cx="55" cy="25" r="6.5" fill="#8A9C45"/><circle cx="57.5" cy="23.5" r="1.4" fill="#393027"/><path d="M5 30 C5 14 18 6 30 6 C42 6 52 14 52 30 Z" fill="#9BAD50" stroke="#393027" stroke-width="2"/><path d="M15 29 L19 17 L30 13 L41 17 L45 29 M19 17 L28 22 L30 29 M41 17 L32 22 L30 29 M28 22 L32 22" fill="none" stroke="#393027" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/><path d="M3 30 H54" stroke="#393027" stroke-width="2" stroke-linecap="round"/></g></svg><span class="turtle-tip" role="status" aria-live="polite"></span></button></p>
+    <h2 id="sel-func-h">Alur pengambilan keputusan geospasial dari input kandidat hingga pemeringkatan eksekutif.</h2>
+    <ol class="steps" role="list">
+      <li><span class="sn">01</span><div><h3>Kalibrasi Matriks AHP</h3><p>Pengisian bobot perbandingan berpasangan dengan validasi otomatis rasio konsistensi (`CR ≤ 0.10`, `RI4 = 0.90`).</p></div></li>
+      <li><span class="sn">02</span><div><h3>Penyaringan Veto Spasial</h3><p>Deteksi persinggungan koordinat prospek terhadap zona Cagar Alam &amp; Taman Nasional sebelum pemeringkatan.</p></div></li>
+      <li><span class="sn">03</span><div><h3>Pemeringkatan SAW &amp; Peta 3D</h3><p>Kalkulasi skor komposit SAW dan visualisasi langsung titik kandidat di atas peta medan 3D CesiumJS.</p></div></li>
+      <li><span class="sn">04</span><div><h3>Audit Trail &amp; Pengajuan Dokumen</h3><p>Pelacakan riwayat perubahan skenario, unggahan dokumen pengajuan, sistem tiket, dan kontrol lisensi.</p></div></li>
     </ol>
   </section>
 
-  <section class="cs" id="sel-results" aria-labelledby="sel-results-h">
-    <p class="eyebrow">Featured companion projects</p>
-    <h2 id="sel-results-h">LIMBT Audio DSP suite, Naturent Java CRUD, and Deteksi_APDK3 YOLO vision.</h2>
-    <div class="case-shots">
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-limbt.jpg" alt="LIMBT Audio 7-plugin native 64-bit VST3/AU/CLAP DSP suite" loading="lazy" decoding="async"></div><figcaption>LIMBT Audio · 7-Plugin DAW Suite &amp; Store</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-naturent.jpg" alt="Naturent Java equipment rental app" loading="lazy" decoding="async"></div><figcaption>Naturent · Equipment Rental (Java · MySQL)</figcaption></figure>
-      <figure class="shot"><div class="ph has-img" style="--ar:1/1"><img src="images/work-apd.jpg" alt="Deteksi_APDK3 YOLO PPE safety detection" loading="lazy" decoding="async"></div><figcaption>Deteksi_APDK3 · YOLO PPE Vision (Python)</figcaption></figure>
-    </div>
-    <div class="cards" style="margin-top:24px">
-      <article class="card"><span class="n">1</span><h3>LIMBT Audio (<a href="https://limbt.store" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">limbt.store ↗</a>)</h3><p>Commercial music ecosystem combining a PostgreSQL/Prisma + Express storefront (Midtrans &amp; DOKU, SSE &lt;100ms, 8 languages) with 7 native 64-bit C++17 VST3/AU/CLAP/VST2 audio plugins and offline Ed25519 cryptographic licensing.</p></article>
-      <article class="card"><span class="n">2</span><h3>Naturent (<a href="https://github.com/Limbot3/Naturent" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">GitHub ↗</a>)</h3><p>Java desktop application for outdoor adventure gear rental and return management with full CRUD workflows backed by MySQL.</p></article>
-      <article class="card"><span class="n">3</span><h3>Deteksi_APDK3 (<a href="https://github.com/Limbot3/Deteksi_APDK3" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">GitHub ↗</a>)</h3><p>Custom drone-captured &amp; Roboflow-annotated YOLO computer vision detector identifying helmets, safety vests, gloves, and boots for industrial K3 compliance.</p></article>
-    </div>
-  </section>
-
-  <section class="cs" id="sel-reflection" aria-labelledby="sel-reflection-h">
-    <p class="eyebrow">Reflection</p>
-    <h2 id="sel-reflection-h">Bridging mathematical models with real-world systems.</h2>
-    <div class="cards two">
-      <article class="card"><span class="n">1</span><h3>Algorithms need spatial &amp; legal context</h3><p>Pairing AHP-SAW rankings with 3D WebGIS and binary spatial veto turns abstract matrices into decisions stakeholders can visually verify and trust.</p></article>
-      <article class="card"><span class="n">2</span><h3>Engineering across domains</h3><p>From WebGIS clean-energy planning and Nusantara e-commerce to native C++17 audio DSP and YOLO safety vision, software matters most when it solves concrete problems.</p></article>
+  <section class="cs" id="sel-access" aria-labelledby="sel-acc-2">
+    <div class="access-box">
+      <div>
+        <span class="k">Akses Lengkap</span>
+        <h3 id="sel-acc-2">Kunjungi Panel Eksekutif ENERGEOV</h3>
+        <p>Untuk mencoba langsung pemetaan 3D WebGIS, simulasi bobot AHP-SAW, dan status kepatuhan hukum spasial, akses di sini.</p>
+      </div>
+      <div class="actions">
+        <a class="btn pill" href="https://www.energeov.com/" target="_blank" rel="noopener">energeov.com ↗</a>
+      </div>
     </div>
   </section>
 
   <section class="case-next" aria-labelledby="sel-next-h">
-    <p class="eyebrow" id="sel-next-h">Up next</p>
+    <p class="eyebrow" id="sel-next-h">Tab Project Berikutnya</p>
     <div class="next-grid">
-      <a class="next-card" href="#kainea"><span class="k">Case study 01</span><h3>KAINÈA Heritage E-Commerce</h3><p>Layered Node.js, Express &amp; 3NF MySQL storefront digitising Nusantara woven fashion.</p><span class="go">Read case study →</span></a>
-      <a class="next-card" href="#about"><span class="k">About</span><h3>Get to know me</h3><p>My background at Atma Jaya Catholic University, internships, and 13+ certifications.</p><span class="go">Read more →</span></a>
+      <a class="next-card" href="#limbt"><span class="k">Project 03</span><h3>LIMBT Audio · DAW Suite &amp; Store</h3><p>Ekosistem musik komersial + 7 plugin desktop C++17 64-bit VST3/AU/CLAP dengan lisensi Ed25519.</p><span class="go">Buka tab LIMBT Audio →</span></a>
+      <a class="next-card" href="#work"><span class="k">Semua Work</span><h3>Kembali ke daftar Work</h3><p>Lihat seluruh 4 platform live yang telah dibangun.</p><span class="go">Lihat daftar →</span></a>
     </div>
+  </section>
+</section>
+
+<!-- ==================== TAB 03: LIMBT AUDIO ==================== -->
+<section class="case" id="case-view-3" hidden aria-labelledby="limbt-title">
+  <header class="case-top" id="case-top-3">
+    <a class="case-back" href="#work"><span aria-hidden="true">←</span> Back to work</a>
+  </header>
+  <nav class="proj-tabs" aria-label="Switch hosted project"><a href="#kainea" class="">01 · KAINÈA</a><a href="#energeov" class="">02 · ENERGEOV</a><a href="#limbt" class="active">03 · LIMBT Audio</a><a href="#scriptalab" class="">04 · ScriptaLAB</a></nav>
+
+  <div class="case-hero case-hero-center" id="lm-tldr">
+    <p class="case-client"><i>LA</i>LIMBT Audio · 7-Plugin Native DAW Suite &amp; Digital Store</p>
+    <h1 id="limbt-title">Merancang ekosistem <em>DSP 64-bit native</em> dan toko audio real-time.</h1>
+    <p class="case-sublead">Monorepo produksi resmi LIMBT Audio yang menggabungkan platform e-commerce musik (Midtrans &amp; DOKU dengan SSE &lt;100 ms, 8 bahasa) serta suite 7 plugin desktop native 64-bit berlisensi kriptografis Ed25519.</p>
     <div class="actions">
-      <a class="btn pill" href="https://www.energeov.com/" target="_blank" rel="noopener">Open ENERGEOV ↗</a>
-      <a class="btn text" href="https://github.com/Limbot3" target="_blank" rel="noopener">GitHub @Limbot3 ↗</a>
-      <a class="btn text case-contact" href="https://www.linkedin.com/in/marianuswilliambalawawin" target="_blank" rel="noopener">Contact me</a>
+      <a class="btn pill" href="https://limbt.store/" target="_blank" rel="noopener">Akses limbt.store Live ↗</a>
+    </div>
+    <div class="case-wide-img">
+      <div class="ph has-img"><img src="images/limbt-studio.jpg" alt="LIMBT Studio Suite web audio mixing and mastering interface" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="case-stats hero-stats">
+      <div class="stat"><b>7</b><span>Plugin native 64-bit: VST3, AU (.component), CLAP &amp; VST2</span></div>
+      <div class="stat"><b>&lt;100ms</b><span>Aliran penyelesaian pembayaran real-time via SSE</span></div>
+      <div class="stat"><b>8</b><span>Bahasa antarmuka yang tersinkronisasi penuh di storefront</span></div>
+      <div class="stat"><b>Ed25519</b><span>Lisensi kriptografis offline/online untuk maks. 3 studio PC</span></div>
+    </div>
+  </div>
+
+  <nav class="case-toc" id="case-toc-3" aria-label="LIMBT Audio sections">
+    <button type="button" data-to="lm-tldr">Overview</button>
+    <button type="button" data-to="lm-philosophy">Filosofi &amp; Masalah</button>
+    <button type="button" data-to="lm-tech">Tech Stack</button>
+    <button type="button" data-to="lm-design">Desain &amp; Palet</button>
+    <button type="button" data-to="lm-func">Fungsional</button>
+    <button type="button" data-to="lm-access">Akses Lengkap</button>
+  </nav>
+
+  <section class="cs" id="lm-philosophy" aria-labelledby="lm-phi-h">
+    <p class="eyebrow">Filosofi &amp; Masalah yang Diatasi</p>
+    <div class="split-showcase">
+      <div class="split-left">
+        <div class="split-year">2026</div>
+        <div class="split-tags">
+          <span>C++17 DSP</span><span>VST3 / AU / CLAP</span><span>Express + Prisma</span><span>Ed25519</span>
+        </div>
+        <p class="split-note"><strong>Masalah yang diatasi:</strong> Produser musik sering terbebani langganan plugin mahal, DRM *always-online* yang memutus sesi studio, dan alat web audio yang lambat tanpa verifikasi pembayaran instan.</p>
+        <div class="actions">
+          <a class="btn pill" href="https://limbt.store/" target="_blank" rel="noopener">Buka limbt.store ↗</a>
+        </div>
+      </div>
+      <div class="split-right">
+        <h2 id="lm-phi-h" class="split-philosophy">Sekali bayar untuk selamanya — alat audio kelas studio harus <em>andal offline di dalam DAW</em> dan instan saat dibeli online.</h2>
+        <div class="grid-2x2">
+          <figure class="shot"><div class="ph has-img"><img src="images/limbt-master.jpg" alt="LIMBT Master 64-bit mastering plugin" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/limbt-synth.jpg" alt="LIMBT Synth Pro synthesizer plugin" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/limbt-vox.jpg" alt="LIMBT Vox Pro vocal chain plugin" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/limbt-box.jpg" alt="LIMBT Box multiband sound processor" loading="lazy" decoding="async"></div></figure>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="n">1</span><h3>Kelelahan langganan &amp; DRM</h3><p>Mengusung model **Lisensi Lifetime Permanen** (maks. 3 perangkat) + **Free Trial 7 Hari** dengan verifikasi kriptografis Ed25519.</p></article>
+      <article class="card"><span class="n">2</span><h3>Kompatibilitas lintas DAW &amp; OS</h3><p>Memaketkan format `VST3`, `AU`, `CLAP`, dan `VST2` untuk macOS Universal (`arm64` + `x86_64`) dan Windows 64-bit (`x64`).</p></article>
+      <article class="card"><span class="n">3</span><h3>Alur pembelian &amp; unduhan instan</h3><p>Mengintegrasikan Midtrans &amp; DOKU dengan **Server-Sent Events (SSE)** `&lt;100 ms` sehingga lisensi langsung terbit usai pembayaran.</p></article>
+    </div>
+  </section>
+
+  <section class="cs" id="lm-tech" aria-labelledby="lm-tech-h">
+    <p class="eyebrow">Teknologi &amp; Arsitektur</p>
+    <h2 id="lm-tech-h">Topologi 3-lapis: C++17 + WebView DSP, Express Pipeline 10-Tahap &amp; PostgreSQL Prisma.</h2>
+    <div class="cs-body"><p>Menggabungkan kode audio C++17 berlatensi rendah di level mesin DSP desktop dengan backend Node.js/Express berkeamanan berlapis (rate limiter, idempotency, DB injection guard, cyber defense) dan basis data PostgreSQL melalui Prisma ORM.</p></div>
+    <div class="cards">
+      <article class="card"><span class="k">Desktop DSP</span><h3>C++17 + Hybrid WebView</h3><p>7 plugin 64-bit native dengan kanvas perangkat keras seragam `900 × 600 px` serta pemrosesan audio presisi tinggi.</p></article>
+      <article class="card"><span class="k">Backend &amp; Studio</span><h3>Express · Prisma · PostgreSQL</h3><p>Pipeline 10-tahap, autentikasi, pemrosesan stem/acapella, media converter, serta webhook payment Midtrans &amp; DOKU.</p></article>
+      <article class="card"><span class="k">Licensing</span><h3>Ed25519 (`LIMBT1.&lt;payload&gt;.&lt;sig&gt;`)</h3><p>Tanda tangan kriptografis asimetris yang diverifikasi baik oleh server unduhan maupun langsung di dalam host DAW secara offline.</p></article>
+    </div>
+  </section>
+
+  <section class="cs" id="lm-design" aria-labelledby="lm-design-h">
+    <p class="eyebrow">Desain &amp; Palet Warna</p>
+    <h2 id="lm-design-h">Estetika rak perangkat keras studio gelap dengan aksen neon sian presisi.</h2>
+    <div class="cs-body"><p>Terinspirasi panel hardware studio modern agar produser nyaman bekerja berjam-jam di ruangan minim cahaya, dipadukan kontras tinggi pada meteran LUFS dan kurva EQ.</p></div>
+    <div class="palette-opts">
+      <div class="pal pal-c">
+        <div class="dots-card">
+          <div class="dots-row" aria-hidden="true"><span style="background:#0B0E11"></span><span style="background:#040914"></span><span style="background:#14EBDD"></span><span style="background:#0D9488"></span><span style="background:#E2E8F0"></span></div>
+          <div class="dots">
+          <div class="dot"><span class="dot-c" style="background:#0B0E11"></span><b>Studio Obsidian</b><span>#0B0E11</span></div>
+          <div class="dot"><span class="dot-c" style="background:#040914"></span><b>Deep Rack Navy</b><span>#040914</span></div>
+          <div class="dot"><span class="dot-c" style="background:#14EBDD"></span><b>Neon Cyan</b><span>#14EBDD</span></div>
+          <div class="dot"><span class="dot-c" style="background:#0D9488"></span><b>DSP Teal</b><span>#0D9488</span></div>
+          <div class="dot"><span class="dot-c" style="background:#E2E8F0"></span><b>Brushed Alloy</b><span>#E2E8F0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="lm-func" aria-labelledby="lm-func-h">
+    <p class="eyebrow">Fungsionalitas Utama</p>
+    <h2 id="lm-func-h">Mulai dari Mix &amp; Master berbasis web hingga paket 7 plugin DAW desktop.</h2>
+    <ol class="steps" role="list">
+      <li><span class="sn">01</span><div><h3>Studio Tools Suite (10 Modul)</h3><p>Mix &amp; Master (30 karakter referensi), 4-Stem Splitter, Vocal Remover, Pitch &amp; Speed, Key/BPM Finder, Cutter &amp; Joiner.</p></div></li>
+      <li><span class="sn">02</span><div><h3>7 Native 64-Bit Plugins</h3><p>LIMBT Master, Synth Pro, Vox Pro, Box, Chain, Chroma, dan Keys untuk macOS Universal &amp; Windows x64.</p></div></li>
+      <li><span class="sn">03</span><div><h3>Real-Time Checkout + SSE</h3><p>Pembayaran QRIS/VA via Midtrans &amp; DOKU dengan konfirmasi instans Server-Sent Events di bawah 100 milidetik.</p></div></li>
+      <li><span class="sn">04</span><div><h3>Portal Lisensi &amp; 8 Bahasa</h3><p>Aktivasi online/offline untuk 3 perangkat studio, manajemen kunci lisensi, serta antarmuka 8 bahasa otomatis.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="cs" id="lm-access" aria-labelledby="lm-acc-h">
+    <div class="access-box">
+      <div>
+        <span class="k">Akses Lengkap</span>
+        <h3 id="lm-acc-h">Jelajahi Ekosistem LIMBT Audio</h3>
+        <p>Untuk mencoba langsung Studio Tools Suite, melihat demo 7 plugin VST3/AU/CLAP, dan sistem lisensinya, akses platform resmi di sini.</p>
+      </div>
+      <div class="actions">
+        <a class="btn pill" href="https://limbt.store/" target="_blank" rel="noopener">limbt.store ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-next" aria-labelledby="lm-next-h">
+    <p class="eyebrow" id="lm-next-h">Tab Project Berikutnya</p>
+    <div class="next-grid">
+      <a class="next-card" href="#scriptalab"><span class="k">Project 04</span><h3>ScriptaLAB · AI Research Studio</h3><p>Workspace riset akademik, sintesis literatur Gemini AI, Smart Docs, Slides, dan Sanctuary 3D.</p><span class="go">Buka tab ScriptaLAB →</span></a>
+      <a class="next-card" href="#work"><span class="k">Semua Work</span><h3>Kembali ke daftar Work</h3><p>Lihat seluruh 4 platform live yang telah dibangun.</p><span class="go">Lihat daftar →</span></a>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== TAB 04: SCRIPTALAB ==================== -->
+<section class="case" id="case-view-4" hidden aria-labelledby="sl-title">
+  <header class="case-top" id="case-top-4">
+    <a class="case-back" href="#work"><span aria-hidden="true">←</span> Back to work</a>
+  </header>
+  <nav class="proj-tabs" aria-label="Switch hosted project"><a href="#kainea" class="">01 · KAINÈA</a><a href="#energeov" class="">02 · ENERGEOV</a><a href="#limbt" class="">03 · LIMBT Audio</a><a href="#scriptalab" class="active">04 · ScriptaLAB</a></nav>
+
+  <div class="case-hero case-hero-center" id="sl-tldr">
+    <p class="case-client"><i>SL</i>ScriptaLAB · AI Research &amp; Thesis Workspace</p>
+    <h1 id="sl-title">Satu ruang kerja cerdas dari <em>PDF literatur hingga presentasi</em>.</h1>
+    <p class="case-sublead">Platform manajemen riset dan penulisan skripsi berbasis web yang menyatukan pembaca PDF + tanya-jawab AI Gemini, matriks sintesis literatur, Smart Docs, Slides Studio, Super Whiteboard, hingga Sanctuary 3D Focus.</p>
+    <div class="actions">
+      <a class="btn pill" href="https://scriptalab.marianuswilliam.web.id/" target="_blank" rel="noopener">Akses ScriptaLAB Live ↗</a>
+    </div>
+    <div class="case-wide-img">
+      <div class="ph has-img"><img src="images/hero-scriptalab.jpg" alt="ScriptaLAB AI research and academic writing workspace overview" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="case-stats hero-stats">
+      <div class="stat"><b>7</b><span>Modul terintegrasi: Riset, Analisis, Sintesis, Docs, Slides, Papan, 3D</span></div>
+      <div class="stat"><b>13</b><span>Tabel MySQL terstruktur untuk literatur, catatan, chat &amp; dokumen</span></div>
+      <div class="stat"><b>500MB</b><span>Dukungan unggahan PDF riset &amp; aset berkapasitas besar</span></div>
+      <div class="stat"><b>AI</b><span>Integrasi Gemini API untuk analisis PDF, sintesis &amp; terjemahan</span></div>
+    </div>
+  </div>
+
+  <nav class="case-toc" id="case-toc-4" aria-label="ScriptaLAB sections">
+    <button type="button" data-to="sl-tldr">Overview</button>
+    <button type="button" data-to="sl-philosophy">Filosofi &amp; Masalah</button>
+    <button type="button" data-to="sl-tech">Tech Stack</button>
+    <button type="button" data-to="sl-design">Desain &amp; Palet</button>
+    <button type="button" data-to="sl-func">Fungsional</button>
+    <button type="button" data-to="sl-access">Akses Lengkap</button>
+  </nav>
+
+  <section class="cs" id="sl-philosophy" aria-labelledby="sl-phi-h">
+    <p class="eyebrow">Filosofi &amp; Masalah yang Diatasi</p>
+    <div class="split-showcase">
+      <div class="split-left">
+        <div class="split-year">2026</div>
+        <div class="split-tags">
+          <span>PHP 8.3</span><span>MySQL</span><span>Gemini AI</span><span>Academic Studio</span>
+        </div>
+        <p class="split-note"><strong>Masalah yang diatasi:</strong> Peneliti dan mahasiswa tingkat akhir sering terpecah fokusnya di puluhan tab — PDF viewer di satu aplikasi, catatan sintesis di spreadsheet, draf di Word, slide di tempat lain, serta prompt AI yang terpisah.</p>
+        <div class="actions">
+          <a class="btn pill" href="https://scriptalab.marianuswilliam.web.id/" target="_blank" rel="noopener">Buka ScriptaLAB ↗</a>
+        </div>
+      </div>
+      <div class="split-right">
+        <h2 id="sl-phi-h" class="split-philosophy">Riset yang mendalam lahir dari <em>alur berpikir yang utuh</em> — membaca, mensintesis, dan menulis dalam satu tempat.</h2>
+        <div class="grid-2x2">
+          <figure class="shot"><div class="ph has-img"><img src="images/work-scriptalab.jpg" alt="ScriptaLAB identity and book-spark emblem" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/hero-scriptalab.jpg" alt="ScriptaLAB unified workspace modules" loading="lazy" decoding="async"></div></figure>
+          <figure class="shot"><div class="ph has-img" style="background:#004E98"><img src="images/work-scriptalab.jpg" alt="ScriptaLAB deep cobalt research palette" loading="lazy" decoding="async" style="object-position:center 35%"></div></figure>
+          <figure class="shot"><div class="ph has-img"><img src="images/hero-scriptalab.jpg" alt="ScriptaLAB Smart Docs and Gamma Slides preview" loading="lazy" decoding="async" style="object-position:right bottom"></div></figure>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="n">1</span><h3>Konteks literatur terputus</h3><p>Menyatukan pembaca PDF (`read.php`) dengan chat AI kontekstual dan penerjemah instan agar kutipan &amp; temuan tidak hilang.</p></article>
+      <article class="card"><span class="n">2</span><h3>Sintesis antar-jurnal lambat</h3><p>Menyediakan matriks sintesis &amp; AI global chat (`synthesis.php`) lengkap dengan dukungan formula matematika LaTeX dan *share link*.</p></article>
+      <article class="card"><span class="n">3</span><h3>Kolaborasi draf &amp; presentasi</h3><p>Melengkapi alur riset dengan **Smart Docs** (ekspor dokumen) dan **ScriptaLAB Slides** bergaya Gamma untuk sidang/presentasi.</p></article>
+    </div>
+  </section>
+
+  <section class="cs" id="sl-tech" aria-labelledby="sl-tech-h">
+    <p class="eyebrow">Teknologi &amp; Arsitektur</p>
+    <h2 id="sl-tech-h">PHP 8.3 PDO + MySQL (13 Tabel), Gemini AI API, PHPMailer &amp; Nginx Clean URLs.</h2>
+    <div class="cs-body"><p>Dibangun agar ringan, cepat, dan aman di server VPS Ubuntu dengan Nginx + PHP 8.3 FPM, mendukung unggahan PDF hingga 500MB (`client_max_body_size 512M`) dan routing URL bersih tanpa akhiran `.php`.</p></div>
+    <div class="cards">
+      <article class="card"><span class="k">Backend &amp; DB</span><h3>PHP 8.3 PDO + MySQL</h3><p>13 tabel relasional untuk akun, riset PDF, sorotan catatan, token kolaborasi, dokumen, slide presentasi &amp; riwayat chat.</p></article>
+      <article class="card"><span class="k">AI Endpoints</span><h3>Gemini Chat &amp; Translate</h3><p>Endpoint terdedikasi (`chat_api.php`, `chat_global_api.php`, `translate_api.php`, `check_models.php`) untuk asisten riset.</p></article>
+      <article class="card"><span class="k">Auth &amp; Routing</span><h3>Clean URLs + Reset Token</h3><p>Rewrite Nginx bersih (`/docs`, `/slides`, `/synthesis`, `/brainstorming`) beserta reset password bertoken via PHPMailer.</p></article>
+    </div>
+  </section>
+
+  <section class="cs" id="sl-design" aria-labelledby="sl-design-h">
+    <p class="eyebrow">Desain &amp; Palet Warna</p>
+    <h2 id="sl-design-h">Biru akademik yang fokus dipadukan aksen percikan ide &amp; ruang fokus hangat.</h2>
+    <div class="cs-body"><p>Memadukan biru kobalt akademik (`#004E98`–`#006FCE`) untuk kejelasan navigasi, kuning percikan ide (`#FDE047` dari logo buku terbuka), serta kertas hangat Sanctuary (`#F5F2EB`) untuk ketenangan membaca lama.</p></div>
+    <div class="palette-opts">
+      <div class="pal pal-c">
+        <div class="dots-card">
+          <div class="dots-row" aria-hidden="true"><span style="background:#004E98"></span><span style="background:#006FCE"></span><span style="background:#38BDF8"></span><span style="background:#FDE047"></span><span style="background:#F5F2EB"></span></div>
+          <div class="dots">
+          <div class="dot"><span class="dot-c" style="background:#004E98"></span><b>Academic Navy</b><span>#004E98</span></div>
+          <div class="dot"><span class="dot-c" style="background:#006FCE"></span><b>Scripta Cobalt</b><span>#006FCE</span></div>
+          <div class="dot"><span class="dot-c" style="background:#38BDF8"></span><b>Sky Cyan</b><span>#38BDF8</span></div>
+          <div class="dot"><span class="dot-c" style="background:#FDE047"></span><b>Sunlit Spark</b><span>#FDE047</span></div>
+          <div class="dot"><span class="dot-c" style="background:#F5F2EB"></span><b>Sanctuary Paper</b><span>#F5F2EB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs" id="sl-func" aria-labelledby="sl-func-h">
+    <p class="eyebrow">Fungsionalitas Utama</p>
+    <h2 id="sl-func-h">Ekosistem kerja akademik lengkap dari pengumpulan jurnal hingga presentasi akhir.</h2>
+    <ol class="steps" role="list">
+      <li><span class="sn">01</span><div><h3>Pusat Riset &amp; Analisis PDF</h3><p>Unggah literatur hingga 500MB, baca dokumen, terjemahkan bagian sulit, dan diskusikan isi jurnal bersama AI.</p></div></li>
+      <li><span class="sn">02</span><div><h3>Sintesis &amp; Super Whiteboard</h3><p>Bandingkan banyak sumber di matriks sintesis (dengan LaTeX &amp; share token) dan petakan alur skripsi di kanvas bebas.</p></div></li>
+      <li><span class="sn">03</span><div><h3>Smart Docs &amp; Gamma Slides</h3><p>Tulis naskah riset dengan kolaborasi berbasis token, ekspor dokumen, lalu susun slide presentasi secara terstruktur.</p></div></li>
+      <li><span class="sn">04</span><div><h3>Sanctuary 3D Focus Room</h3><p>Ruang fokus 3D (`beranda.php`) yang membantu menjaga ritme kerja dan pelacakan daftar tugas riset harian.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="cs" id="sl-access" aria-labelledby="sl-acc-h">
+    <div class="access-box">
+      <div>
+        <span class="k">Akses Lengkap</span>
+        <h3 id="sl-acc-h">Masuk ke Workspace ScriptaLAB</h3>
+        <p>Untuk menggunakan Pusat Riset, Sintesis Literatur AI, Smart Docs, dan Slides Studio secara penuh, akses langsung di sini (repositori bersifat Private).</p>
+      </div>
+      <div class="actions">
+        <a class="btn pill" href="https://scriptalab.marianuswilliam.web.id/" target="_blank" rel="noopener">scriptalab.marianuswilliam.web.id ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-next" aria-labelledby="sl-next-h">
+    <p class="eyebrow" id="sl-next-h">Tab Project Berikutnya</p>
+    <div class="next-grid">
+      <a class="next-card" href="#kainea"><span class="k">Project 01</span><h3>KAINÈA · Heritage E-Commerce</h3><p>Platform e-commerce fesyen wastra Nusantara dengan Layered Architecture &amp; Snap Payment.</p><span class="go">Buka tab KAINÈA →</span></a>
+      <a class="next-card" href="#work"><span class="k">Semua Work</span><h3>Kembali ke daftar Work</h3><p>Lihat seluruh 4 platform live yang telah dibangun.</p><span class="go">Lihat daftar →</span></a>
     </div>
   </section>
 </section>
@@ -1151,6 +1310,8 @@
   var work = document.getElementById('work-view');
   var cs = document.getElementById('case-view');
   var cs2 = document.getElementById('case-view-2');
+  var cs3 = document.getElementById('case-view-3');
+  var cs4 = document.getElementById('case-view-4');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // flower home button in the About header
   var mark = document.querySelector('.mark');
@@ -1171,6 +1332,12 @@
     var m4 = m2.cloneNode(true);
     m4.addEventListener('click', function (e) { e.preventDefault(); try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} dispatchEvent(new HashChangeEvent('hashchange')); });
     document.getElementById('case-top-2').insertBefore(m4, document.getElementById('case-top-2').firstChild);
+    var m5 = m2.cloneNode(true);
+    m5.addEventListener('click', function (e) { e.preventDefault(); try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} dispatchEvent(new HashChangeEvent('hashchange')); });
+    document.getElementById('case-top-3').insertBefore(m5, document.getElementById('case-top-3').firstChild);
+    var m6 = m2.cloneNode(true);
+    m6.addEventListener('click', function (e) { e.preventDefault(); try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} dispatchEvent(new HashChangeEvent('hashchange')); });
+    document.getElementById('case-top-4').insertBefore(m6, document.getElementById('case-top-4').firstChild);
   }
   // Home, Work and About sit side by side on a track that slides sideways
   var hs = document.createElement('div');
@@ -1200,15 +1367,16 @@
   var firstRoute = true;
   function route(force) {
     var page = typeof force === 'string' ? force : (location.hash || '').replace('#', '');
-    var isCase = page === 'kainea', isCase2 = page === 'energeov';
-    var isMain = !isCase && !isCase2;
+    var isCase = page === 'kainea', isCase2 = page === 'energeov', isCase3 = page === 'limbt', isCase4 = page === 'scriptalab';
+    var anyCase = isCase || isCase2 || isCase3 || isCase4;
+    var isMain = !anyCase;
     var wasMain = !hs.hidden && !firstRoute;
     hs.hidden = !isMain;
     hero.hidden = work.hidden = about.hidden = false;
-    cs.hidden = !isCase; cs2.hidden = !isCase2;
+    cs.hidden = !isCase; cs2.hidden = !isCase2; cs3.hidden = !isCase3; cs4.hidden = !isCase4;
     document.body.classList.remove('view-about', 'view-work');
     document.body.classList.toggle('view-main', isMain);
-    document.body.classList.toggle('view-case', isCase || isCase2);
+    document.body.classList.toggle('view-case', anyCase);
     if (isMain) {
       var i = Math.max(0, PAGES.indexOf(page));
       curMain = PAGES[i];
@@ -1374,7 +1542,7 @@
       sideSpy(cur);
     };
   }
-  var spies = [makeToc(cs, document.getElementById('case-toc')), makeToc(cs2, document.getElementById('case-toc-2'))];
+  var spies = [makeToc(cs, document.getElementById('case-toc')), makeToc(cs2, document.getElementById('case-toc-2')), makeToc(cs3, document.getElementById('case-toc-3')), makeToc(cs4, document.getElementById('case-toc-4'))];
   function spyAll() { spies.forEach(function (f) { f(); }); }
   addEventListener('scroll', function () { requestAnimationFrame(spyAll); }, { passive: true });
   // booth video: play muted while on screen (never auto-plays for reduced motion)
@@ -1416,7 +1584,7 @@
   drift(document.getElementById('booth-track'), document.getElementById('booth-carousel'));
   // numbers from "The result" down: cards rise in, figures count up, market bars grow; runs once per card when it scrolls into view
   (function () {
-    var scope = Array.prototype.slice.call(document.querySelectorAll('.hero-stats .stat, #cs-eras .case-stats .stat'));
+    var scope = Array.prototype.slice.call(document.querySelectorAll('.hero-stats .stat'));
     var bars = Array.prototype.slice.call(document.querySelectorAll('#cs-results .bar-row'));
     if (!scope.length) return;
     if (reduce || !('IntersectionObserver' in window)) return;
@@ -1563,7 +1731,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   nav.addEventListener('pointerleave', () => { hi.style.opacity = '0'; });
   const fromHash = (e) => {
     let page = (e && e.detail) || (location.hash || '').replace('#', '') || 'home';
-    if (page === 'kainea' || page === 'energeov') page = 'work';
+    if (page === 'kainea' || page === 'energeov' || page === 'limbt' || page === 'scriptalab') page = 'work';
     const cur = links.find(l => l.dataset.page === page) || links[0];
     links.forEach(l => l.toggleAttribute('aria-current', l === cur));
     if (cur.hasAttribute('aria-current')) cur.setAttribute('aria-current', 'page');
@@ -1699,7 +1867,7 @@ function backTexture() {
   x.fillText('PORTFOLIO / 2026', 80, 190);
   x.textAlign = 'right'; x.fillText('NO. 001', W - 80, 190); x.textAlign = 'left';
   x.font = '700 116px "Schibsted Grotesk", Helvetica, Arial, sans-serif';
-  ['Full-Stack,', 'AI & Vision,', 'WebGIS &', 'Audio DSP'].forEach((l, i) => {
+  ['Full-Stack,', '3D WebGIS,', 'Audio DSP &', 'AI Systems'].forEach((l, i) => {
     x.fillText(l, 76, 1080 + i * 104);
   });
   x.font = '400 30px "Courier Prime", monospace';
