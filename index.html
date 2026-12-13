@@ -330,6 +330,10 @@
   }
   @media (prefers-reduced-motion: reduce) { .case-toc button, .next-card, .work-card { transition: none; } }
   .ph.has-img { padding: 0; border: 0; background: #ECE9E1; }
+  .work-card .ph.fav-tile { display: grid; place-items: center; padding: 0; border: 1px solid rgba(57, 48, 39, 0.08); }
+  .work-card .ph.fav-tile img { position: static; width: 62%; height: 62%; object-fit: contain; }
+  .work-card .ph.fav-tile.fav-full { border: 0; }
+  .work-card .ph.fav-tile.fav-full img { width: 100%; height: 100%; object-fit: cover; }
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
   .gallery + .cards { margin-top: 40px; }
   .case-shots .shot figcaption, .gallery figcaption { margin-top: 10px; }
@@ -709,19 +713,19 @@
     <h2 id="work-title">Live <em>work</em> :)</h2>
     <div class="work-list">
       <a class="work-card" href="#kainea">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-kainea.jpg" alt="KAINÈA contemporary Nusantara heritage e-commerce platform" loading="lazy" decoding="async"></div>
+        <div class="ph has-img fav-tile fav-full" style="--ar:1/1;background:#f6f3ee"><img src="images/favicon-kainea.svg" alt="KAINÈA favicon logo" loading="lazy" decoding="async"></div>
         <div><span class="k">Full-Stack · Node.js · Express · 3NF MySQL</span><h3>KAINÈA: Contemporary Nusantara heritage e-commerce platform</h3><span class="go">Open project tab</span></div>
       </a>
       <a class="work-card" href="#energeov">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-energeov.jpg" alt="ENERGEOV 3D WebGIS geothermal exploration decision support platform" loading="lazy" decoding="async"></div>
+        <div class="ph has-img fav-tile fav-full" style="--ar:1/1;background:#ffffff;border:1px solid rgba(57,48,39,0.08)"><img src="images/favicon-energeov-search.png" alt="ENERGEOV favicon logo" loading="lazy" decoding="async"></div>
         <div><span class="k">3D WebGIS · Hybrid AHP-SAW · Spatial Veto</span><h3>ENERGEOV: Geothermal exploration &amp; spatial decision support platform</h3><span class="go">Open project tab</span></div>
       </a>
       <a class="work-card" href="#limbt">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-limbt.jpg" alt="LIMBT Audio 7-plugin native 64-bit VST3/AU/CLAP DAW suite and studio platform" loading="lazy" decoding="async"></div>
+        <div class="ph has-img fav-tile" style="--ar:1/1;background:#091f26"><img src="images/favicon-limbt.png" alt="LIMBT Audio favicon logo" loading="lazy" decoding="async"></div>
         <div><span class="k">C++17 · VST3/AU/CLAP · Express · Prisma · Ed25519</span><h3>LIMBT Audio: 7-plugin native 64-bit DAW suite &amp; commercial audio ecosystem</h3><span class="go">Open project tab</span></div>
       </a>
       <a class="work-card" href="#scriptalab">
-        <div class="ph has-img" style="--ar:1/1"><img src="images/work-scriptalab.jpg" alt="ScriptaLAB AI research, synthesis, docs, and thesis workspace" loading="lazy" decoding="async"></div>
+        <div class="ph has-img fav-tile fav-full" style="--ar:1/1;background:#004e98"><img src="images/favicon-scriptalab.svg" alt="ScriptaLAB favicon logo" loading="lazy" decoding="async"></div>
         <div><span class="k">AI Research Studio · PHP 8.3 · MySQL · Gemini AI</span><h3>ScriptaLAB: Academic literature synthesis, smart docs &amp; thesis workspace</h3><span class="go">Open project tab</span></div>
       </a>
     </div>
